@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dry Run Studio: 3D animation for agencies</title>
-<meta name="description" content="3D animation for agencies and brands: cutaways, simulations and product shots. A 10-second shot starts at £250.">
+<title>Dry Run Studio: 3D animation</title>
+<meta name="description" content="3D animation for brands, games and YouTube channels: maps, cutaways, simulations and short stories.">
 <meta property="og:title" content="Dry Run Studio">
-<meta property="og:description" content="3D animation for agencies and brands: cutaways, simulations and product shots.">
+<meta property="og:description" content="3D animation for brands, games and YouTube channels: maps, cutaways, simulations and short stories.">
 <meta property="og:image" content="https://dryrunstudio.github.io/poster.jpg">
 <meta property="og:url" content="https://dryrunstudio.github.io/">
 <meta property="og:type" content="website">
@@ -29,23 +29,39 @@
   ul { margin: 0; padding-left: 1.1em; }
   li { margin: 0 0 8px; }
   p { margin: 0 0 12px; }
-  .price { font-weight: 600; }
   .contact { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
   .contact a { color: var(--fg); font-size: clamp(18px, 2.6vw, 24px); text-decoration: none; border-bottom: 2px solid var(--accent); }
   .contact a:hover { color: var(--accent); }
   footer { color: var(--dim); font-size: 13px; margin-top: 48px; }
+  .new { margin-top: 52px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tiles a { color: var(--fg); text-decoration: none; display: block; }
+  .tiles img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 10px; }
+  .tiles a:hover img { border-color: var(--accent); }
+  .tiles b { display: block; font-weight: 600; }
+  .tiles span { color: var(--dim); font-size: 14px; }
+  @media (max-width: 720px) { .tiles { grid-template-columns: 1fr; } }
   @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 32px; } main { padding-top: 40px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>Dry Run Studio</h1>
-  <p class="lead">3D animation for agencies and brands. <span>Cutaways, simulations and product shots.</span></p>
+  <p class="lead">3D animation for brands, games and YouTube channels. <span>Maps, cutaways, simulations and short stories.</span></p>
 
   <div class="reel">
     <video src="reel.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Dry Run Studio reel, 48 seconds"></video>
   </div>
   <p class="caption">Reel, 48 seconds.</p>
+
+  <section class="new">
+    <h2>New work</h2>
+    <div class="tiles">
+      <a href="/sedan/"><img src="tile_sedan.jpg" alt="Battle map of Sedan in 3D" width="640" height="480"><b>Sedan, 1 September 1870</b><span>A battle map on the real terrain, 12 seconds.</span></a>
+      <a href="/hole-city/"><img src="tile_hole.jpg" alt="A tower collapses into a hole" width="640" height="480"><b>A hole eats a toy city</b><span>8,666 pieces with real physics, tall and wide.</span></a>
+      <a href="/invisible-dog/"><img src="tile_dog.jpg" alt="Blocky figure under a sign: dog, 1 coin" width="640" height="480"><b>The invisible dog</b><span>A 20-second blocky story with our own figures.</span></a>
+    </div>
+  </section>
 
   <div class="grid">
     <section>
@@ -54,14 +70,14 @@
         <li>Cutaways that show how something works inside: machines, buildings, vehicles.</li>
         <li>Simulations: crowds, falling objects, water, smoke, parachutes.</li>
         <li>Product shots and turntables.</li>
-        <li>3D inserts for explainers, ads and YouTube videos.</li>
+        <li>3D maps, inserts for explainers and ads, and short stories for YouTube.</li>
       </ul>
     </section>
     <section>
       <h2>How we work</h2>
-      <p>We work behind the scenes. You keep the client, and we deliver the shots rendered and ready to cut.</p>
-      <p class="price">A 10-second shot starts at £250.</p>
-      <p>Our pipeline is AI-assisted, and every frame is rendered in real 3D software such as Blender.</p>
+      <p>We deliver the shots rendered and ready to cut. For agencies we work behind the scenes: you keep the client.</p>
+      <p>Tell us what you need, and you get a fixed price before we start.</p>
+      <p>AI agents script our scenes and a person checks every shot. Every frame is rendered in real 3D software such as Blender.</p>
     </section>
   </div>
 
