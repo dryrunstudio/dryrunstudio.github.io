@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Private sample | Dry Run Studio</title>
+<style>
+  :root { --bg: #0e0f11; --fg: #ecebe8; --dim: #9a9891; --line: #24262a; --accent: #ff7a1a; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .lead { font-size: clamp(17px, 2.2vw, 20px); margin: 0 0 26px; max-width: 38em; color: var(--dim); }
+  .story { display: grid; grid-template-columns: minmax(270px, 380px) 1fr; gap: 40px; align-items: start; }
+  .box { position: relative; aspect-ratio: 9 / 16; background: #000; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; color: var(--dim); text-align: center; }
+  video { width: 100%; height: 100%; display: block; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 12px; font-weight: 600; }
+  ul { margin: 0 0 26px; padding-left: 1.1em; }
+  li { margin: 0 0 8px; }
+  a { color: var(--fg); }
+  footer { color: var(--dim); font-size: 13px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .story { grid-template-columns: 1fr; gap: 28px; } .box { max-width: 380px; } main { padding-top: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>The last happy face</h1>
+  <p class="lead">A 21-second story with Roblox avatars, made in Blender. Turn the sound on. This page is private, so please keep the link to yourself.</p>
+  <div class="story">
+    <div class="box" id="box"><p id="msg">Loading the clip&hellip;</p></div>
+    <section>
+      <h2>What's ours</h2>
+      <ul>
+        <li>The story, the street, the shop, the drawn faces, clothes and hair.</li>
+        <li>The animation, the cameras, the captions, the sound and the cut.</li>
+        <li>The avatars are standard Roblox block avatars. In your video we use yours.</li>
+        <li>The voice is an AI voice.</li>
+      </ul>
+      <h2>How we work</h2>
+      <ul>
+        <li>One person working with AI agents. The agents script our Blender scenes, and the person checks every shot.</li>
+        <li>This is a test of ours, not client work. It isn't made or approved by Roblox.</li>
+        <li>You see a preview before the final render.</li>
+      </ul>
+      <p>One more, with our own figures: <a href="https://dryrunstudio.github.io/invisible-dog/">The invisible dog</a></p>
+    </section>
+  </div>
+  <footer>Dry Run Studio, on Discord: dryrunstudio</footer>
+</main>
+<script>
+(async () => {
+  const box = document.getElementById('box'), msg = document.getElementById('msg');
+  try {
+    const k = location.hash.slice(1); if (!/^[\w-]{22}$/.test(k)) throw 0;
+    const raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const file = new Uint8Array(await (await fetch('c.bin')).arrayBuffer());
+    const clip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: file.subarray(0, 12) }, key, file.subarray(12));
+    const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.loop = true; v.preload = 'auto'; v.setAttribute('aria-label', 'Story with Roblox avatars, 21 seconds, with sound');
+    v.src = URL.createObjectURL(new Blob([clip], { type: 'video/mp4' })) + '#t=0.5'; box.replaceChildren(v);
+  } catch { msg.textContent = 'This clip only opens with the full link you got from us.'; }
+})();
+</script>
+</body>
+</html>
