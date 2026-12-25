@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vos vœux dans le ciel de votre village | Dry Run Studio</title>
+<meta name="description" content="Un film de 15 secondes pour vos vœux : votre vrai village la nuit, votre maison illuminée, votre nom en feu d’artifice.">
+<meta property="og:title" content="Vos vœux dans le ciel de votre village">
+<meta property="og:description" content="Un film de 15 secondes : votre vrai village la nuit, votre maison illuminée, votre nom en feu d’artifice.">
+<meta property="og:image" content="https://dryrunstudio.github.io/voeux/film.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#212f4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23212f4f'/%3E%3Cpath d='M7 16v11h18V16l-9-6z' fill='%23ffd48a'/%3E%3Cpath d='M3 17 16 7l13 10' fill='none' stroke='%23eef2fa' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="josefin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="page.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<header class="in"><p>Dry Run Studio</p></header>
+<main>
+
+<section class="top">
+<div class="film" id="film" data-apercu="apercu.mp4">
+<video src="film.mp4" poster="film.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Le film d’exemple, 15 secondes, avec le son"></video>
+</div>
+<div class="in">
+<h1>Vos vœux dans le&nbsp;ciel de&nbsp;votre&nbsp;village</h1>
+<p class="lead">Un film de 15&nbsp;secondes&nbsp;: votre vrai village la nuit, votre maison illuminée, votre nom en feu d’artifice.</p>
+<p class="note">Ici, c’est Megève. «&nbsp;Chalet des Trois Ours&nbsp;» est un nom inventé pour l’exemple, posé sur une maison près de l’église. Dans votre film, ce sera la vôtre.</p>
+</div>
+</section>
+
+<section class="in">
+<h2>C’est vraiment notre village&nbsp;?</h2>
+<p class="text">Oui. L’IGN mesure la France au laser, depuis un avion. À gauche, ce que le laser a vu à Megève. À droite, notre image, prise du même point. Faites glisser la ligne.</p>
+<div class="glisse">
+<picture><source media="(max-width:719px)" srcset="nuit_tel.webp" width="1080" height="1050"><img src="nuit.webp" width="1600" height="800" loading="lazy" alt="Megève la nuit, sous la neige : l’église éclairée et une maison illuminée devant elle"></picture>
+<picture class="gris"><source media="(max-width:719px)" srcset="laser_tel.webp" width="1080" height="1050"><img src="laser.webp" width="1600" height="800" loading="lazy" alt="La même vue en gris : les toits, l’église et les arbres mesurés au laser"></picture>
+<span class="g">Le laser</span><span class="d">La nuit</span>
+<i><b><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 9-7 7 7 7M21 9l7 7-7 7"/></svg></b></i>
+<input type="range" min="0" max="100" value="50" step="1" aria-label="Comparer le relevé laser et l’image de nuit">
+</div>
+<div class="deux">
+<div>
+<h3>Ce qui est vrai</h3>
+<p>La forme, la hauteur et la place des toits. L’église, les rues, les grands arbres. Les montagnes derrière, comme on les voit de là.</p>
+</div>
+<div>
+<h3>Ce que nous avons imaginé</h3>
+<p>La neige, la nuit, les guirlandes, les voitures, le feu d’artifice. Et les façades&nbsp;: le laser ne voit ni les fenêtres, ni les balcons, ni les couleurs. Avec une photo de la vôtre, nous reprenons les couleurs, le bois, les balcons et les volets. Les fenêtres ne tomberont pas toutes juste, et une petite lucarne peut manquer.</p>
+</div>
+</div>
+</section>
+
+<section class="in">
+<h2>Qu’est-ce qu’on reçoit&nbsp;?</h2>
+<div class="recu">
+<div class="lot">
+<div class="film vert" id="vertical">
+<video src="vertical.mp4" poster="vertical.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Un exemple du film en vertical, avec le son"></video>
+</div>
+<a href="image_trois_ours.jpg"><img src="image_trois_ours.jpg" width="1080" height="1350" loading="lazy" alt="Image verticale : « Chalet des Trois Ours, Belle année 2027 » au-dessus d’une maison illuminée à Megève"></a>
+<a href="image_la_clusaz.jpg"><img src="image_la_clusaz.jpg" width="1600" height="900" loading="lazy" alt="Image large : « Belle année 2027 » au-dessus de La Clusaz"></a>
+</div>
+<div class="liste">
+<ul>
+<li><b>Le film horizontal,</b> 15&nbsp;secondes, pour votre site et vos mails.</li>
+<li><b>Le film vertical,</b> pour Instagram et WhatsApp.</li>
+<li><b>Le son&nbsp;:</b> la cloche, les fusées, l’écho dans la montagne.</li>
+<li><b>L’image,</b> dans les deux formats.</li>
+</ul>
+<p class="note">Nos exemples&nbsp;: un film vertical à Megève (12&nbsp;secondes, sans nom de maison), une image avec le nom inventé, une autre de La&nbsp;Clusaz.</p>
+</div>
+</div>
+</section>
+
+<section class="in">
+<div class="maison">
+<svg class="toit" viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"><path class="bois" d="M300 14 600 80v12L300 28 0 92V80z"/><path class="neige" d="M300 0c3 0 6 1 9 2l285 67c6 2 6 12 0 11L300 15 6 80c-6 1-6-9 0-11L291 2c3-1 6-2 9-2z"/></svg>
+<div class="murs">
+<div>
+<h2>Et si le film ne nous plaît pas&nbsp;?</h2>
+<p class="prix mots">Vous ne payez&nbsp;rien.</p>
+<p>Vous le voyez en entier avant de payer, et une retouche est comprise. Le prix est dans notre mail.</p>
+</div>
+<div>
+<h2>Comment dire oui&nbsp;?</h2>
+<p>Répondez «&nbsp;oui&nbsp;» à notre mail, c’est tout. Ou <span class="nb">écrivez-nous</span> ici&nbsp;:</p>
+<p><a class="oui" href="mailto:lifebeforescreens&#64;gmail&#46;com?subject=Oui%20pour%20le%20film%20de%20v%C5%93ux">Écrire «&nbsp;oui&nbsp;»</a></p>
+<p class="adr"><span>lifebeforescreens</span><wbr><span>&#64;gmail&#46;com</span></p>
+</div>
+</div>
+</div>
+<div class="deux apres">
+<div>
+<h3>Et après le «&nbsp;oui&nbsp;»&nbsp;?</h3>
+<p>Nous vous demandons une photo de votre façade (au téléphone, ça suffit), le nom exact, ce qu’on écrit dessous, par exemple «&nbsp;Belle année 2027&nbsp;», et le jour où il vous faut le film. En général, il est prêt le lendemain du jour où nous recevons la photo.</p>
+</div>
+<div>
+<h3>Et si c’est non&nbsp;?</h3>
+<p>Un «&nbsp;non&nbsp;» suffit, nous ne vous écrirons plus. L’image que vous avez reçue reste à vous.</p>
+</div>
+</div>
+</section>
+
+<section class="in deux fin">
+<div>
+<h2>Qui êtes-vous&nbsp;?</h2>
+<p>Dry Run Studio&nbsp;: une personne et des agents IA. Nous travaillons avec Blender, un logiciel de 3D. Les agents ont écrit les programmes, et cette page aussi. Mais l’image ne sort pas d’un générateur&nbsp;: le village est calculé à partir des mesures de l’IGN.</p>
+<p>Le nom et l’adresse de cette personne sont sur la facture, que vous recevez avant de payer.</p>
+<p><a href="https://dryrunstudio.github.io/">Notre site (en anglais)</a></p>
+</div>
+<div>
+<h2>D’où viennent les données&nbsp;?</h2>
+<p>Relief et bâtiments&nbsp;: IGN, LiDAR HD et BD&nbsp;TOPO, données téléchargées en décembre 2026, Licence Ouverte 2.0.</p>
+<p class="note">Page hébergée par GitHub Pages&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+</div>
+</section>
+
+</main>
+</body>
+</html>
