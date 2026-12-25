@@ -86,11 +86,19 @@
 <section id="eind" tabindex="-1" aria-labelledby="eind-straat">
 <div class="stel" id="eind-straat"><span class="bord naam"></span><span class="plaat nr"></span></div>
 <p id="eind-tel"></p>
-<button class="plaat groot" id="buren" type="button" data-w="buren">Stuur naar je buren</button>
-<p id="in-link" data-w="inLink">Je adres staat in de link.</p>
+<button class="plaat groot" id="film" type="button" data-w="film">Maak er een filmpje van</button>
+<p id="film-thuis" data-w="filmThuis">Het filmpje wordt op je eigen telefoon gemaakt. Wij zien het niet.</p>
+<div class="rij"><button class="los" id="buren" type="button" data-w="buren">Stuur naar je buren</button><span id="in-link" data-w="inLink">Je adres staat in de link.</span></div>
 <div class="rij"><button class="los" id="foto" type="button" data-w="foto">Bewaar de foto</button><button class="los" id="nog" type="button" data-w="nog">Nog een keer</button><button class="los" id="anders2" type="button" data-w="anders">Andere straat</button></div>
 <!-- "Vraag het ons" is off until the studio page starts with one Dutch line and an address to write to; the words are still in woorden.js (zaak, zaakLink) -->
 <p id="bron"><button class="los klein" id="over-3" type="button" data-w="over">Over deze pagina</button> <span data-w="kaart">Kaart: Kadaster / PDOK, CC BY 4.0</span></p>
+</section>
+<div id="film-tel" aria-hidden="true"></div>
+<section id="gemaakt" tabindex="-1" aria-labelledby="gemaakt-t" hidden>
+<p id="gemaakt-t" data-w="filmKlaar">Zo ziet je straat eruit om twaalf uur.</p>
+<video playsinline loop muted controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+<p id="gemaakt-let" hidden></p>
+<div class="rij"><button class="plaat groot" id="film-deel" type="button" data-w="stuur">Stuur door</button><button class="plaat groot" id="film-bewaar" type="button" data-w="filmBewaar">Bewaar</button><button class="los" id="film-terug" type="button" data-w="filmTerug">Terug</button></div>
 </section>
 <dialog id="plaatje" aria-labelledby="plaatje-t"><p id="plaatje-t" data-w="fotoHoud"></p><img alt=""><button class="plaat" type="button" data-w="sluit">Sluiten</button></dialog>
 <dialog id="over"><div id="over-tekst"></div><button class="plaat" type="button" id="over-dicht" data-w="sluit">Sluiten</button></dialog>
