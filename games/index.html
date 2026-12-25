@@ -1,15 +1,142 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three little games | Dry Run Studio</title>
-<meta name="description" content="Three small free 3D games for your browser: a domino that ends with a skyscraper, wooden pegs that learn to walk, and a steam train to put back together."><meta property="og:title" content="Three little games"><meta property="og:description" content="Free, in your browser, about five minutes each."><meta property="og:type" content="website"><meta property="og:url" content="https://dryrunstudio.github.io/games/"><meta property="og:image" content="https://dryrunstudio.github.io/games/will-it-walk.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:,">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three little games | Dry Run Studio</title>
+<meta name="description" content="Three small free 3D games for your browser: a domino that ends with a skyscraper, wooden pegs that learn to walk, and a steam train to put back together.">
+<meta property="og:title" content="Three little games">
+<meta property="og:description" content="Free, in your browser, about five minutes each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dryrunstudio.github.io/games/">
+<meta property="og:image" content="https://dryrunstudio.github.io/games/will-it-walk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17414a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317414a'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%23fff6e5' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="nunito.woff" as="font" type="font/woff" crossorigin>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#1d2a33;color:#fff6e5;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif}
-main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,52px)}h1{font-size:clamp(28px,4.4vw,46px);margin:0 0 8px;letter-spacing:-.01em}header p{margin:0;color:#c9d3d1;font-size:18px;line-height:1.45}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}.card{display:block;background:#fff6e5;color:#24323a;text-decoration:none;border-radius:20px;overflow:hidden;box-shadow:0 10px 0 #0f181d;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 0 #0f181d}.card:active{transform:translateY(6px);box-shadow:0 4px 0 #0f181d}.card:focus-visible{outline:4px solid #ffc94d;outline-offset:3px}
-.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.card div{padding:16px 20px 22px}h2{margin:0;font-size:25px}.card p{margin:5px 0 0;font-size:16px;line-height:1.4;color:#46555c}.card span{display:inline-block;margin-top:15px;background:#c93a27;color:#fff;font-weight:700;padding:9px 22px;border-radius:999px}
-footer{margin-top:44px;color:#c9d3d1;font-size:16px;line-height:1.55;max-width:62ch}footer a{color:#ffd36b}
-@media(max-width:900px){.row{grid-template-columns:1fr;gap:18px}.card{display:grid;grid-template-columns:44% 1fr}.card img{height:100%;aspect-ratio:auto;min-height:150px}.card div{padding:14px 16px 18px}h2{font-size:21px}.card p{font-size:15px}}
-@media(max-width:480px){.card{display:block}.card img{height:auto;aspect-ratio:16/9;min-height:0}}
-</style></head><body><main><header><h1>Three little games</h1><p>Free, in your browser, about five minutes each. No sign-up, no ads. Sound on.</p></header>
-<div class="row"><a class="card" href="will-it-fall/"><img src="will-it-fall.jpg" width="1200" height="675" alt="Picture from the game Will It Fall?"><div><h2>Will It Fall?</h2><p>Tip over a domino as small as a grain of rice. It ends with a skyscraper, and then the whole city.</p><span>Play</span></div></a><a class="card" href="will-it-walk/"><img src="will-it-walk.jpg" width="1200" height="675" alt="Picture from the game Will It Walk?"><div><h2>Will It Walk?</h2><p>Wooden pegs teach themselves to walk to the fridge, one fall at a time. The cat is asleep.</p><span>Play</span></div></a><a class="card" href="will-it-start/"><img src="will-it-start.jpg" width="1200" height="675" alt="Picture from the game Will It Start?"><div><h2>Will It Start?</h2><p>Put an old steam train back together, with a little help from mice.</p><span>Play</span></div></a></div>
-<footer><p>Made with AI agents at <a href="/">Dry Run Studio</a>, December 2026. Each game is one small file that runs offline. We can make one like these for your website, your channel or your product: <a href="/">write to us</a>.</p><p><a href="licences.txt">Licences</a></p></footer></main></body></html>
+:root{--ground:#17414a;--ink:#fff6e5;--soft:#bdd2d0;--pop:#c93a27;--onpop:#fff;--block:#fff6e5;--onblock:#24323a;--mark:#ffc94d}
+@font-face{font-family:Nunito;src:url(nunito.woff) format("woff");font-weight:400 1000;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ground);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:600 18px/1.5 Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,78px);line-height:1}
+h2{font-size:clamp(29px,3.4vw,46px);line-height:1.06}
+h3{font-size:22px;line-height:1.2;font-weight:900;letter-spacing:-.012em}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+.in{width:min(100% - 32px,1200px);margin-inline:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;height:56px;font-weight:900}
+.bar a,.bar h1{text-decoration:none;font-size:20px;letter-spacing:-.02em;line-height:1}
+.nb{white-space:nowrap}
+.bar a{padding:12px 0}.bar a.w{font-size:17px;padding-left:14px;letter-spacing:0;text-decoration:underline}
+.clip{position:relative;overflow:hidden;border-radius:18px;background:#000}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.t916{aspect-ratio:9/16}.t169{aspect-ratio:16/9}
+.cap{font-size:15px;color:var(--soft);margin-top:8px}
+.go{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding:0 0 26px}.t169 .go{place-items:end start;padding:0 0 26px 26px}
+.go b{width:92px;height:92px;border-radius:50%;background:var(--pop);color:var(--onpop);display:grid;place-items:center;box-shadow:0 0 0 7px #ffffff4d;transition:scale .15s}
+.go:hover b{scale:1.07}@media(max-width:899px){.t169 .go{padding:0 0 18px 18px}.t169 .go b{width:72px;height:72px}}
+.go svg{width:42%;height:42%;margin-left:8%;fill:currentColor}
+.go:focus-visible{outline-offset:-8px}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.42;margin-top:14px;max-width:34em;text-wrap:pretty}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 56px;padding-bottom:64px}
+.proof h2{margin-bottom:6px}
+.proof>p{max-width:36em}
+.pull{position:relative;--x:50%;margin:18px 0 0;border-radius:18px;overflow:hidden;background:var(--bare);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;aspect-ratio:var(--a,4/5)}
+.pull img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);display:block;pointer-events:none}
+.pull .fin{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.pull i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.pull i b{position:absolute;top:var(--k,50%);left:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:var(--pop);color:var(--onpop);border:4px solid #fff;display:grid;place-items:center}
+.pull i svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pull span{position:absolute;bottom:12px;padding:5px 12px 6px;border-radius:99px;background:#fff;color:#17131f;font-size:15px;line-height:1.2;font-weight:800;pointer-events:none;transition:opacity .2s}
+.pull .l{left:12px}.pull .r{right:12px}
+.pull input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.pull:has(input:focus-visible){outline:4px solid var(--ink);outline-offset:4px}
+.proof .made{font-size:20px;line-height:1.42;margin-top:18px;max-width:33em}
+.band{background:var(--block);color:var(--onblock);padding:60px 0 64px}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:22px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:58px 1fr;align-items:start}
+.steps li::before{content:counter(s);font-weight:1000;font-size:62px;line-height:.82;letter-spacing:-.05em}
+.steps p{line-height:1.42;margin-top:3px}
+.cta{display:inline-block;margin-top:36px;padding:16px 30px 17px;border-radius:99px;background:var(--pop2,var(--pop));color:var(--onpop2,var(--onpop));font-weight:900;font-size:21px;line-height:1.1;text-decoration:none}
+.cta:hover{filter:brightness(1.1)}.band :focus-visible{outline-color:var(--onblock)}
+.facts{display:grid;gap:36px 56px;padding-block:60px}
+.facts ul{padding-left:1.05em;margin-top:12px}.facts li{margin-bottom:9px;max-width:38em}.facts li::marker{color:var(--mark,var(--pop))}
+.facts p{margin-top:12px;max-width:38em}
+.pair{display:grid;gap:28px 40px;padding-top:60px;align-items:end}
+.more{padding-bottom:56px}
+.more h2{font-size:clamp(25px,2.6vw,34px)}
+.doors{display:grid;gap:10px;margin-top:18px}
+.doors a,.door{display:grid;grid-template-columns:36% 1fr;align-items:center;overflow:hidden;border-radius:14px;text-decoration:none;font-weight:900;font-size:22px;line-height:1.15;letter-spacing:-.012em}
+.doors img,.door img{display:block;width:100%;height:108px;object-fit:cover}.doors b,.door b{font-weight:900;padding:12px 18px 14px}
+.doors a:hover,.door:hover{text-decoration:underline}
+.d-dog{background:#ffc2d6;color:#34104f}.d-sedan{background:#dde3cd;color:#1f2716}.d-hole{background:#3d0f94;color:#fff}.d-games{background:#17414a;color:#fff6e5}
+.all{display:inline-block;margin-top:8px;padding:10px 0;font-weight:800}
+footer{padding-bottom:44px;font-size:15px;line-height:1.5;color:var(--soft)}footer p{max-width:62em}footer p+p{margin-top:8px}footer a{display:inline-block;padding:3px 0}
+@media(min-width:720px){
+.tall .top{grid-template-columns:minmax(300px,min(37vw,452px)) minmax(0,1fr);grid-template-rows:auto 1fr;padding-bottom:84px}
+.tall .film{grid-row:1/3}.tall .film .clip{max-height:calc(100vh - 100px);aspect-ratio:9/16;max-width:100%;margin-left:auto}
+.tall .film{position:sticky;top:16px;align-self:start}
+.tall .say{padding-top:6px}.tall .proof{padding-top:14px}.tall .pull{--a:1/1!important}
+}
+@media(max-width:369px){h1{font-size:33px}}
+@media(min-width:900px){
+.bar{height:68px}.bar a,.bar h1{font-size:23px}
+.steps{grid-template-columns:repeat(4,1fr);gap:34px}.steps li{display:block}.steps li::before{display:block;font-size:72px;margin-bottom:14px}
+.facts{grid-template-columns:1fr 1fr}
+.pair{grid-template-columns:auto 1fr}
+.doors{grid-template-columns:repeat(3,1fr)}.doors a{display:block;font-size:25px}.doors img{height:auto;aspect-ratio:16/10}.doors b{display:block;padding:18px 22px 22px}
+.wide .top{gap:34px 56px}.wide .say{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}.wide .say .lead{margin:0}
+.wide .in{width:min(100% - 32px,1120px)}.wide h1{font-size:clamp(38px,4.3vw,60px)}.wide .proof{padding-top:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go b{transition:none}}
+.head{padding:14px 0 26px}.head .lead{max-width:none}.games{display:grid;gap:18px}
+.game{display:block;background:#fff6e5;color:#24323a;text-decoration:none;border-radius:22px;overflow:hidden;box-shadow:0 9px 0 #0c272d;transition:translate .15s,box-shadow .15s}
+.game:hover{translate:0 -3px;box-shadow:0 12px 0 #0c272d}.game:active{translate:0 6px;box-shadow:0 3px 0 #0c272d}.game:focus-visible{outline-color:#ffc94d;border-radius:22px}
+.game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.game div{padding:16px 20px 22px}
+.game h2{font-size:29px}.game p{margin-top:5px;line-height:1.4}.game span{display:inline-block;margin-top:14px;background:var(--pop);color:#fff;font-weight:900;font-size:20px;line-height:1.1;padding:11px 30px 12px;border-radius:99px}
+.proof{padding-block:60px 56px}.gap{height:56px}
+@media(min-width:900px){.head{padding:26px 0 34px}.games{grid-template-columns:1fr 1fr;gap:28px}.game:first-child{grid-column:1/3;display:grid;grid-template-columns:62% 1fr;align-items:center}.game:first-child div{padding:30px 40px}.game:first-child h2{font-size:48px}.game:first-child p{font-size:21px}.game div{padding:22px 28px 30px}.game h2{font-size:34px}
+.play .proof{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}.play .proof h2{grid-column:1/3}.play .proof .made{margin-top:10px}}
+</style>
+</head>
+<body class="play">
+<header class="bar in"><a href="/">Dry Run Studio</a><a class="w" href="/#contact">Write to us</a></header>
+<main>
+  <div class="in head"><h1>Three little games</h1><p class="lead">Free, in your browser, about five minutes each. No sign-up, no ads. Sound on.</p></div>
+  <div class="in games">
+    <a class="game" href="will-it-fall/"><img src="will-it-fall.jpg" width="1200" height="675" alt="Picture from the game Will It Fall?"><div><h2>Will It Fall?</h2><p>Tip over a domino as small as a grain of rice. It ends with a skyscraper, and then the whole city.</p><span>Play</span></div></a>
+    <a class="game" href="will-it-walk/"><img src="will-it-walk.jpg" width="1200" height="675" alt="Picture from the game Will It Walk?" loading="lazy"><div><h2>Will It Walk?</h2><p>Wooden pegs teach themselves to walk to the fridge, one fall at a time. The cat is asleep.</p><span>Play</span></div></a>
+    <a class="game" href="will-it-start/"><img src="will-it-start.jpg" width="1200" height="675" alt="Picture from the game Will It Start?" loading="lazy"><div><h2>Will It Start?</h2><p>Put an old steam train back together, with a little help from mice.</p><span>Play</span></div></a>
+  </div>
+  <section class="proof in">
+    <h2>It’s real 3D, live</h2>
+    <p class="made">There’s no video in these games. Your browser draws every picture while you play, and each game is one small file that runs offline.</p>
+    <p class="made">One person works here with AI agents. The agents script the games.</p>
+  </section>
+  <section class="band">
+  <div class="in">
+    <h2>One like these for you</h2>
+    <ol class="steps">
+      <li><div><h3>You send</h3><p>What it’s for: your website, your channel or your product.</p></div></li>
+      <li><div><h3>You see a preview</h3><p>And play it yourself.</p></div></li>
+      <li><div><h3>You pay</h3><p>The price is fixed before we start.</p></div></li>
+      <li><div><h3>You get the files</h3><p>One small file that runs offline.</p></div></li>
+    </ol>
+    <a class="cta" href="/#contact">Write to us</a>
+  </div>
+</section>
+</main>
+<div class="gap"></div>
+<nav class="more in" aria-label="More of our work">
+  <h2>More of our work</h2>
+  <div class="doors"><a class="d-dog" href="https://dryrunstudio.github.io/invisible-dog/"><img src="door_dog.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>The invisible dog</b></a><a class="d-hole" href="https://dryrunstudio.github.io/hole-city/"><img src="door_hole.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>A hole eats a toy city</b></a><a class="d-sedan" href="https://dryrunstudio.github.io/sedan/"><img src="door_sedan.webp" alt="" width="560" height="350" loading="lazy" decoding="async"><b>Sedan, <span class="nb">1 September 1870</span></b></a></div>
+  <a class="all" href="https://dryrunstudio.github.io/">All of it, with our reel</a>
+</nav>
+<footer class="in"><p>Made with AI agents at <a href="/">Dry Run Studio</a>, December 2026.</p><p><a href="licences.txt">Licences</a></p></footer>
+
+</body>
+</html>
