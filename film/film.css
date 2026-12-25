@@ -97,4 +97,4 @@ section>.apres{margin-top:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film .apercu{transition:none}}
 
-.trois{display:grid;gap:26px 48px;margin-top:64px}@media(min-width:900px){.trois{grid-template-columns:1fr 1fr 1fr}}.top .lead{margin-bottom:0}.top .film.attend{--m:linear-gradient(#000b,#000 5%,#000 88%,#0000)}main>.source{padding-bottom:48px}
+.trois{display:grid;gap:26px 48px;margin-top:64px}@media(min-width:720px){.trois{grid-template-columns:1fr 1fr;max-width:900px;margin-inline:auto}}.top .lead{margin-bottom:0}.top .film.attend{--m:linear-gradient(#000b,#000 5%,#000 88%,#0000)}main>.source{padding-bottom:48px}.murs .adr{margin-top:4px}.murs .carte{display:inline-block;margin-top:22px;padding:12px 26px 13px;border:2px solid var(--ciel);border-radius:99px;color:var(--ciel);font-weight:600;font-size:18px;line-height:1.1;text-decoration:none}.murs .carte:hover{background:var(--ciel);color:var(--neige)}.murs .petit{font-size:16px;line-height:1.42}
