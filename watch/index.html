@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dry Run Studio: a watch that doesn't exist</title>
+<meta name="description" content="A steel watch of our own design. Turn it and move the light over it, live in 3D. Then the films, the stills and how they were made.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dry Run Studio: a watch that doesn't exist">
+<meta property="og:description" content="A steel watch of our own design. Move the light over it, live in 3D.">
+<meta property="og:url" content="https://dryrunstudio.github.io/watch/">
+<meta property="og:image" content="https://dryrunstudio.github.io/watch/a/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A steel watch with an oxblood red dial on dark slate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="a/mark.svg" type="image/svg+xml">
+<link rel="preload" href="a/hyperlegible.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="stage" data-mode="light" aria-label="The watch, live in 3D">
+  <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="a/poster_tall.webp"><img src="a/poster_wide.webp" alt="A steel watch with an oxblood red dial and a steel bracelet, standing on dark slate" fetchpriority="high"></picture>
+  <canvas tabindex="0" role="img" aria-label="The watch in 3D. The arrow keys move the light. Press T to turn the watch with them, L to go back to the light." ></canvas>
+  <p class="studio">Dry Run Studio</p>
+  <div class="deck">
+    <h1><span>This watch doesn’t exist. </span><span>Move the light.</span></h1>
+    <div class="tools">
+      <fieldset class="do"><legend class="vh">What your finger or mouse does</legend>
+        <label><input type="radio" name="do" value="light" checked><span>Light</span></label>
+        <label><input type="radio" name="do" value="turn"><span>Turn</span></label>
+      </fieldset>
+      <fieldset class="dials"><legend class="vh">Dial</legend>
+        <label title="Oxblood"><input type="radio" name="dial" value="oxblood" checked style="--c:#8d1420"><span class="vh">Oxblood</span></label>
+        <label title="Midnight"><input type="radio" name="dial" value="midnight" style="--c:#1d3a78"><span class="vh">Midnight</span></label>
+        <label title="Forest"><input type="radio" name="dial" value="forest" style="--c:#17523a"><span class="vh">Forest</span></label>
+        <label title="Black"><input type="radio" name="dial" value="black" style="--c:#26262a"><span class="vh">Black</span></label>
+        <label title="Champagne"><input type="radio" name="dial" value="champagne" style="--c:#cfae7c"><span class="vh">Champagne</span></label>
+        <span class="dialname" aria-live="polite">Oxblood</span>
+      </fieldset>
+    </div>
+    <p class="say" aria-live="polite"></p>
+    <button class="ask" type="button" hidden>Start the live 3D watch</button>
+  </div>
+</section>
+
+<p class="why">Steel has no look of its own. It shows what stands around it. So we build the light first: a few large soft panels, dark between them, and only a thin line on the glass.</p>
+
+<div class="pair">
+  <figure class="film" style="--r:.5625">
+    <video data-src="a/hook.mp4" data-small="a/hook_720.mp4" poster="a/hook.webp" width="1080" height="1920" muted loop playsinline controls preload="none" aria-label="Hook film: a light runs round the dial, then the camera draws back to the whole watch"></video>
+    <figcaption><span>Hook film for a vertical ad, 6 seconds. We did the model, the materials, the light, the movement and the finish, with Blender, Python and FFmpeg.</span><button class="play" type="button" hidden>Pause</button></figcaption>
+  </figure>
+  <figure style="--r:.8">
+    <img src="a/hero_1920.webp" srcset="a/hero_1100.webp 1100w, a/hero_1920.webp 1920w" sizes="(max-width: 760px) 100vw, 55vw" width="1920" height="2400" loading="lazy" decoding="async" alt="The whole watch at an angle on dark slate, oxblood dial, brushed steel case and bracelet">
+    <figcaption>Hero still, 1920 x 2400. Model, materials and light are ours, rendered in Blender Cycles, finished in Python.</figcaption>
+  </figure>
+</div>
+
+<figure class="wide macro">
+  <img src="a/macro_1920.webp" srcset="a/macro_1100.webp 1100w, a/macro_1920.webp 1920w" sizes="100vw" width="1920" height="2400" loading="lazy" decoding="async" alt="Close view of the red dial: straight furrows, three rings round each steel hour marker, the tip of the hour hand">
+  <figcaption>Dial macro. The furrows are modelled, 0.30 mm apart, and lit from the side. Blender Cycles, finished in Python.<span class="big"> The full still is 1920 x 2400, cut wide here.</span></figcaption>
+</figure>
+
+<figure class="film loop">
+  <video data-src="a/loop_wide.mp4" data-small="a/loop_tall.mp4" poster="a/loop.webp" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Loop film: a strip of light walks over the watch while the second hand runs"></video>
+  <figcaption><span>Loop film, 7 seconds. One strip of light walks over the steel, the second hand beats eight times a second. Animated and rendered in Blender, encoded with FFmpeg.</span><button class="play" type="button" hidden>Pause</button></figcaption>
+</figure>
+
+<figure class="wide header">
+  <div class="set">
+    <picture><source media="(max-width: 700px)" srcset="a/header_phone.webp" width="1080" height="1620"><img src="a/header_wide.webp" srcset="a/header_wide_1600.webp 1600w, a/header_wide.webp 2880w" sizes="100vw" width="2880" height="1200" loading="lazy" decoding="async" alt="The watch in an open gift box with a red ribbon, at the side of a dark walnut table"></picture>
+    <p class="yours">Your headline here</p>
+  </div>
+  <figcaption>Website header for Valentine’s Day, with dark space kept for words. The wide and the phone version are two renders. Set, light and render in Blender Cycles, finished in Python.</figcaption>
+</figure>
+
+<div class="pair gift">
+  <figure style="--r:.8">
+    <img src="a/gift_1920.webp" srcset="a/gift_1100.webp 1100w, a/gift_1920.webp 1920w" sizes="(max-width: 760px) 100vw, 45vw" width="1920" height="2400" loading="lazy" decoding="async" alt="The watch on a cream cushion in an open box with a red ribbon, on a walnut table">
+    <figcaption>Gift still. Box, cushion, ribbon and table are modelled by script as well. Blender Cycles, finished in Python.</figcaption>
+  </figure>
+  <figure style="--r:1">
+    <div class="four">
+      <img src="a/cut_clasp.webp" class="clasp" width="1400" height="934" loading="lazy" decoding="async" alt="The closed clasp: brushed cover with our mark, polished edge, round pusher, bracelet links">
+      <img src="a/cut_crown.webp" width="520" height="520" loading="lazy" decoding="async" alt="The fluted crown with a small mark">
+      <img src="a/cut_marker.webp" width="900" height="900" loading="lazy" decoding="async" alt="The pair of markers at twelve and the steel pebble under it">
+      <img src="a/cut_bezel.webp" width="520" height="520" loading="lazy" decoding="async" alt="Brushed bezel, polished inner edge and lug">
+    </div>
+    <figcaption>The clasp is a render of its own. For it we made the cover again with polished edges and our mark. Crown, marker and bezel are cut out of the hero still and the dial macro at full size. No retouching.</figcaption>
+  </figure>
+</div>
+
+<div class="words">
+  <section><h2>How it was made</h2>
+    <p>The watch is our own design and is not based on a known model. Our AI agents wrote it as Python scripts. Blender 5.2 rendered it with Cycles. Python and FFmpeg did the finish: a slight glow, a slight vignette, fine grain.</p>
+    <p>No image generator, no photo, no bought model.</p>
+    <p>What is simplified: the crystal is a thin reflecting surface, there is no movement inside, and the case back is plain.</p></section>
+  <section><h2>For your watches</h2>
+    <p>We need your model as a STEP, OBJ, FBX or Blender file, and one photo of the real steel.</p>
+    <p>You get clearly named files in the sizes you use. Layered files or 16-bit files on request.</p></section>
+  <section><h2>The web model</h2>
+    <p>The watch at the top is one file of 1.05 MB. It holds 60,920 triangles. The links repeat, so 105,060 are drawn. It loads in a normal page, with nothing to install.</p>
+    <p>We also exported it at real size for AR, 3.07 MB. We have not tried that on a phone yet. The live page was tested on a laptop, also at phone size, but not on a real phone.</p></section>
+</div>
+</main>
+<footer>
+  <p class="mail">Write to <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#108;&#105;&#102;&#101;&#98;&#101;&#102;&#111;&#114;&#101;&#115;&#99;&#114;&#101;&#101;&#110;&#115;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#108;&#105;&#102;&#101;&#98;&#101;&#102;&#111;&#114;&#101;<wbr>&#115;&#99;&#114;&#101;&#101;&#110;&#115;<wbr>&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p>
+  <p>Dry Run Studio is one person working with AI agents (Claude).</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
