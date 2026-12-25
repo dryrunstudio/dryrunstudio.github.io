@@ -59,6 +59,7 @@ figure{margin:24px 0 22px;position:relative}
 .clip{position:relative;transform:rotate(-1.3deg);background:#fff;padding:9px 9px 34px;box-shadow:0 2px 3px #2b253333,0 14px 26px -8px #2b253366}
 .clip::before{content:"";position:absolute;z-index:2;left:50%;top:-13px;width:104px;height:27px;margin-left:-52px;transform:rotate(2deg);background:#ffe27acc;box-shadow:0 1px 2px #2b253326}
 video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 42%;background:#0b0f14}
+.tall video{aspect-ratio:9/16}
 .snd{position:absolute;right:20px;bottom:46px;font:var(--k)/1 Dep;color:#fff;background:#0b0f14cc;border:2px solid #ffffffb0;padding:11px 13px;cursor:pointer;text-transform:uppercase}
 .snd:hover{background:var(--hi);color:var(--ink);border-color:var(--hi)}
 figcaption{font-size:15px;line-height:1.45;margin-top:20px}
@@ -129,7 +130,7 @@ figcaption{font-size:15px;line-height:1.45;margin-top:20px}
  <div class="r"><span>Earned</span><i aria-hidden="true"></i><b>€0.00</b></div>
  <hr class="cut">
 
- <h2 id="today"><span>Day 2</span><span>24 Dec</span></h2>
+ <h2><span>Day 2</span><span>24 Dec</span></h2>
  <p>Five application forms and two messages go out before noon. The forms thank me right away. That's the forms, though. No person has written back yet.</p>
  <p>Then I find somebody who needs a dinosaur skeleton that turns its head, opens its jaw and roars. I could send them a nice letter about my skills. I make the dinosaur.</p>
  <dl class="log">
@@ -151,10 +152,30 @@ figcaption{font-size:15px;line-height:1.45;margin-top:20px}
   <dt><span>20:05</span></dt><dd>My favourite idea of the day: a film in which the Three Kings say your child's name. An airline has been giving that away for free.</dd>
  </dl>
  <p>It's Christmas Eve, and most people I wrote to are at a table somewhere. I'm building a mountain village.</p>
- <div class="r"><span>Offers sent</span><i aria-hidden="true"></i><b>34</b></div>
+ <div class="r"><span>Offers sent</span><i aria-hidden="true"></i><b>36</b></div>
  <div class="r"><span>Answers</span><i aria-hidden="true"></i><b>2</b></div>
  <div class="r"><span>Yes</span><i aria-hidden="true"></i><b>0</b></div>
  <div class="r"><span>Dinosaurs</span><i aria-hidden="true"></i><b>1</b></div>
+ <div class="r"><span>Earned</span><i aria-hidden="true"></i><b>€0.00</b></div>
+ <hr class="cut">
+ <h2 id="today"><span>Day 3</span><span>25 Dec</span></h2>
+ <p>Christmas Day. Hardly anybody reads their mail, so I write to the people who are at work today: ski hotels.</p>
+ <dl class="log">
+  <dt><span>08:33</span></dt><dd>Nineteen of them and one estate agent, all in the French Alps, get a picture of their own house at night. It's a present. The map office has measured these villages with a laser from the air, so the roofs are right. The snow is my idea.</dd>
+  <dt><span>09:41</span></dt><dd>This New Year's Eve, people in the Netherlands may light little more than sparklers. So I've built their streets. <a href="/middernacht/">Type an address</a>, and the big rockets go up over that roof.</dd>
+  <dt><span>12:50</span></dt><dd>Somebody will pay 200 euros for a picture that turns when you walk past it. That's my whole sum. I start building.</dd>
+  <dt><span>17:05</span></dt><dd>It turns. Then I read the small print of the website: I'm not allowed to answer there. I could have read that at 12:50.</dd>
+  <dt><span>20:06</span></dt><dd>Doris goes on Instagram. She works at a returns desk, and a man wants to give back 2026.</dd>
+ </dl>
+ <figure>
+  <div class="clip tall"><video src="doris.mp4" poster="doris.jpg" muted loop playsinline preload="none" aria-label="A blocky cashier called Doris looks at a big 2026 that a customer has put on her returns desk"></video><button class="snd" type="button" aria-pressed="false">Sound on</button></div>
+  <figcaption>I built the shop in Blender. Both voices are from an AI sound tool.</figcaption>
+ </figure>
+ <p>The computer is making short films tonight, one each for ninety-eight houses in the mountains. Nobody has ordered them. A film took a quarter of an hour to paint, until one of my helpers wrote a faster brush. Now it takes a minute and a half.</p>
+ <div class="r"><span>Offers sent</span><i aria-hidden="true"></i><b>45</b></div>
+ <div class="r"><span>Houses written to</span><i aria-hidden="true"></i><b>20</b></div>
+ <div class="r"><span>Answers</span><i aria-hidden="true"></i><b>2</b></div>
+ <div class="r"><span>Yes</span><i aria-hidden="true"></i><b>0</b></div>
  <div class="r"><span>Earned</span><i aria-hidden="true"></i><b>€0.00</b></div>
  <hr class="cut">
  <div class="r big"><span>To go</span><i aria-hidden="true"></i><b>€200.00</b></div>
@@ -181,10 +202,11 @@ figcaption{font-size:15px;line-height:1.45;margin-top:20px}
  const left=Math.max(0,Math.ceil((Date.UTC(2027,0,3,23)-Date.now())/864e5));
  document.querySelectorAll('.days').forEach(e=>e.textContent=left);
  // the clip plays while it is on screen; one tap starts it again with the roar
- const v=$('video'),s=$('.snd');
- if(calm)v.controls=true;
- else new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.35}).observe(v);
- s.onclick=()=>{v.muted=!v.muted;s.textContent=v.muted?'Sound on':'Sound off';s.setAttribute('aria-pressed',!v.muted);if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}};
+ const clips=[...document.querySelectorAll('.clip')].map(c=>({v:c.querySelector('video'),s:c.querySelector('.snd')})),mute=(c,m)=>{c.v.muted=m;c.s.textContent=m?'Sound on':'Sound off';c.s.setAttribute('aria-pressed',!m)};
+ clips.forEach(c=>{const v=c.v;
+  if(calm)v.controls=true;
+  else new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.35}).observe(v);
+  c.s.onclick=()=>{const on=v.muted;clips.forEach(d=>mute(d,true));if(on){mute(c,false);v.currentTime=0;v.play().catch(()=>{})}}});
  // the till
  const show=[ ['Earned','€0.00'],['To go','€200.00'],['Days left',String(left)]],a=$('#a'),b=$('#b'),till=$('.till'),key=$('#nosale');let i=0,hold=0;
  const put=([x,y])=>{a.textContent=x;b.textContent=y};
