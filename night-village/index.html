@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>A real ski village at night | Dry Run Studio</title><meta name="description" content="Megève in the French Alps, built in 3D from the laser survey of France.">
+<link rel="icon" href="data:,">
+<style>
+*{margin:0;box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{background:#0e1836;color:#fbeed3;font:18px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;padding:26px 18px 48px}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.12;font-weight:750;text-wrap:balance;margin-bottom:18px}
+.v{position:relative;border-radius:10px;overflow:hidden;background:#0a1128}video{display:block;width:100%;aspect-ratio:16/9}
+.v button{position:absolute;right:18px;top:18px;border:0;border-radius:10px;padding:13px 20px;font:700 18px/1 system-ui,"Segoe UI",sans-serif;background:#ffcf6b;color:#0e1836;cursor:pointer}.v button[hidden]{display:none}.v button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.t{max-width:680px;margin:20px 0 34px;color:#d9d3c3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure img{display:block;width:100%;height:auto;border-radius:8px}figcaption{margin-top:8px;color:#d9d3c3;font-size:16px}
+.c{margin-top:34px;max-width:760px;font-size:15px;color:#a9a694}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>A real ski village at night</h1>
+<div class="v"><video id="f" src="https://dryrunstudio.github.io/voeux/film.mp4" poster="https://dryrunstudio.github.io/voeux/film.jpg" autoplay muted loop playsinline controls></video><button id="s">Play with sound</button></div>
+<p class="t">This is Megève in the French Alps. The roofs, the streets, the church and the mountains come from the laser survey of France. The snow, the night, the lights and the fireworks are ours. The name in the sky is made up. We can build any village in France the same way.</p>
+<div class="two">
+<figure><img src="https://dryrunstudio.github.io/voeux/laser.webp" width="1600" height="800" alt="Grey laser relief of the village, seen from above the roofs"><figcaption>What the laser saw from the plane</figcaption></figure>
+<figure><img src="https://dryrunstudio.github.io/voeux/nuit.webp" width="1600" height="800" alt="The same view at night, with snow and lit windows"><figcaption>The same spot in our scene, in Blender</figcaption></figure>
+</div>
+<p class="c">The laser doesn’t see windows, balconies or colours, so the fronts are ours too. Relief and buildings: IGN, LiDAR HD and BD TOPO, downloaded in December 2026, Licence Ouverte 2.0. Dry Run Studio is one person working with AI agents. No picture comes from an image generator.</p>
+</main><script>const f=document.getElementById('f'),s=document.getElementById('s');s.onclick=()=>{f.muted=false;f.currentTime=0;f.play();s.hidden=true};f.addEventListener('volumechange',()=>{if(!f.muted)s.hidden=true})</script></body></html>
