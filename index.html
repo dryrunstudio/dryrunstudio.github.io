@@ -11,86 +11,172 @@
 <meta property="og:url" content="https://dryrunstudio.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%23ff7a1a' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#cfe3f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23cfe3f5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='%230b2146' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="nunito.woff" as="font" type="font/woff" crossorigin>
 <style>
-  :root { --bg: #0e0f11; --fg: #ecebe8; --dim: #9a9891; --line: #24262a; --accent: #ff7a1a; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 56px 24px 40px; }
-  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px; }
-  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--fg); margin: 0 0 32px; max-width: 34em; }
-  .lead span { color: var(--dim); }
-  .reel { position: relative; aspect-ratio: 16 / 9; background: #000 url(poster.jpg) center / cover no-repeat; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-  .reel video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .caption { color: var(--dim); font-size: 14px; margin: 10px 2px 0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 12px; font-weight: 600; }
-  ul { margin: 0; padding-left: 1.1em; }
-  li { margin: 0 0 8px; }
-  p { margin: 0 0 12px; }
-  .contact { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
-  .contact a { color: var(--fg); font-size: clamp(18px, 2.6vw, 24px); text-decoration: none; border-bottom: 2px solid var(--accent); }
-  .contact a:hover { color: var(--accent); }
-  footer { color: var(--dim); font-size: 13px; margin-top: 48px; }
-  .new { margin-top: 52px; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .tiles a { color: var(--fg); text-decoration: none; display: block; }
-  .tiles img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 10px; }
-  .tiles a:hover img { border-color: var(--accent); }
-  .tiles b { display: block; font-weight: 600; }
-  .tiles span { color: var(--dim); font-size: 14px; }
-  .play { margin: 26px 0 0; } .play a { color: var(--fg); font-size: 19px; text-decoration: none; border-bottom: 2px solid var(--accent); } .play a:hover { color: var(--accent); }
-  @media (max-width: 720px) { .tiles { grid-template-columns: 1fr; } }
-  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 32px; } main { padding-top: 40px; } }
+:root{--ground:#cfe3f5;--ink:#0b2146;--soft:#40567c;--pop:#ff7a1a;--onpop:#0b2146;--block:#0b2a63;--onblock:#eaf3fd;--bare:#0b2a63;--mark:#c9500a}
+@font-face{font-family:Nunito;src:url(nunito.woff) format("woff");font-weight:400 1000;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ground);scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:600 18px/1.5 Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,78px);line-height:1}
+h2{font-size:clamp(29px,3.4vw,46px);line-height:1.06}
+h3{font-size:22px;line-height:1.2;font-weight:900;letter-spacing:-.012em}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+.in{width:min(100% - 32px,1200px);margin-inline:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;height:56px;font-weight:900}
+.bar a,.bar h1{text-decoration:none;font-size:20px;letter-spacing:-.02em;line-height:1}
+.nb{white-space:nowrap}
+.bar a{padding:12px 0}.bar a.w{font-size:17px;padding-left:14px;letter-spacing:0;text-decoration:underline}
+.clip{position:relative;overflow:hidden;border-radius:18px;background:#000}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.t916{aspect-ratio:9/16}.t169{aspect-ratio:16/9}
+.cap{font-size:15px;color:var(--soft);margin-top:8px}
+.go{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end center;padding:0 0 26px}.t169 .go{place-items:end start;padding:0 0 26px 26px}
+.go b{width:92px;height:92px;border-radius:50%;background:var(--pop);color:var(--onpop);display:grid;place-items:center;box-shadow:0 0 0 7px #ffffff4d;transition:scale .15s}
+.go:hover b{scale:1.07}@media(max-width:899px){.t169 .go{padding:0 0 18px 18px}.t169 .go b{width:72px;height:72px}}
+.go svg{width:42%;height:42%;margin-left:8%;fill:currentColor}
+.go:focus-visible{outline-offset:-8px}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.42;margin-top:14px;max-width:34em;text-wrap:pretty}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 56px;padding-bottom:64px}
+.proof h2{margin-bottom:6px}
+.proof>p{max-width:36em}
+.pull{position:relative;--x:50%;margin:18px 0 0;border-radius:18px;overflow:hidden;background:var(--bare);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;aspect-ratio:var(--a,4/5)}
+.pull img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);display:block;pointer-events:none}
+.pull .fin{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.pull i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.pull i b{position:absolute;top:var(--k,50%);left:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:var(--pop);color:var(--onpop);border:4px solid #fff;display:grid;place-items:center}
+.pull i svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pull span{position:absolute;bottom:12px;padding:5px 12px 6px;border-radius:99px;background:#fff;color:#17131f;font-size:15px;line-height:1.2;font-weight:800;pointer-events:none;transition:opacity .2s}
+.pull .l{left:12px}.pull .r{right:12px}
+.pull input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.pull:has(input:focus-visible){outline:4px solid var(--ink);outline-offset:4px}
+.proof .made{font-size:20px;line-height:1.42;margin-top:18px;max-width:33em}
+.band{background:var(--block);color:var(--onblock);padding:60px 0 64px}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:22px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:58px 1fr;align-items:start}
+.steps li::before{content:counter(s);font-weight:1000;font-size:62px;line-height:.82;letter-spacing:-.05em}
+.steps p{line-height:1.42;margin-top:3px}
+.cta{display:inline-block;margin-top:36px;padding:16px 30px 17px;border-radius:99px;background:var(--pop2,var(--pop));color:var(--onpop2,var(--onpop));font-weight:900;font-size:21px;line-height:1.1;text-decoration:none}
+.cta:hover{filter:brightness(1.1)}.band :focus-visible{outline-color:var(--onblock)}
+.facts{display:grid;gap:36px 56px;padding-block:60px}
+.facts ul{padding-left:1.05em;margin-top:12px}.facts li{margin-bottom:9px;max-width:38em}.facts li::marker{color:var(--mark,var(--pop))}
+.facts p{margin-top:12px;max-width:38em}
+.pair{display:grid;gap:28px 40px;padding-top:60px;align-items:end}
+.more{padding-bottom:56px}
+.more h2{font-size:clamp(25px,2.6vw,34px)}
+.doors{display:grid;gap:10px;margin-top:18px}
+.doors a,.door{display:grid;grid-template-columns:36% 1fr;align-items:center;overflow:hidden;border-radius:14px;text-decoration:none;font-weight:900;font-size:22px;line-height:1.15;letter-spacing:-.012em}
+.doors img,.door img{display:block;width:100%;height:108px;object-fit:cover}.doors b,.door b{font-weight:900;padding:12px 18px 14px}
+.doors a:hover,.door:hover{text-decoration:underline}
+.d-dog{background:#ffc2d6;color:#34104f}.d-sedan{background:#dde3cd;color:#1f2716}.d-hole{background:#3d0f94;color:#fff}.d-games{background:#17414a;color:#fff6e5}
+.all{display:inline-block;margin-top:8px;padding:10px 0;font-weight:800}
+footer{padding-bottom:44px;font-size:15px;line-height:1.5;color:var(--soft)}footer p{max-width:62em}footer p+p{margin-top:8px}footer a{display:inline-block;padding:3px 0}
+@media(min-width:720px){
+.tall .top{grid-template-columns:minmax(300px,min(37vw,452px)) minmax(0,1fr);grid-template-rows:auto 1fr;padding-bottom:84px}
+.tall .film{grid-row:1/3}.tall .film .clip{max-height:calc(100vh - 100px);aspect-ratio:9/16;max-width:100%;margin-left:auto}
+.tall .film{position:sticky;top:16px;align-self:start}
+.tall .say{padding-top:6px}.tall .proof{padding-top:14px}.tall .pull{--a:1/1!important}
+}
+@media(max-width:369px){h1{font-size:33px}}
+@media(min-width:900px){
+.bar{height:68px}.bar a,.bar h1{font-size:23px}
+.steps{grid-template-columns:repeat(4,1fr);gap:34px}.steps li{display:block}.steps li::before{display:block;font-size:72px;margin-bottom:14px}
+.facts{grid-template-columns:1fr 1fr}
+.pair{grid-template-columns:auto 1fr}
+.doors{grid-template-columns:repeat(3,1fr)}.doors a{display:block;font-size:25px}.doors img{height:auto;aspect-ratio:16/10}.doors b{display:block;padding:18px 22px 22px}
+.wide .top{gap:34px 56px}.wide .say{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}.wide .say .lead{margin:0}
+.wide .in{width:min(100% - 32px,1120px)}.wide h1{font-size:clamp(38px,4.3vw,60px)}.wide .proof{padding-top:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go b{transition:none}}
+.front .bar h1{font-size:24px}.front .say{display:block!important}.front .say .lead{margin-top:14px!important}.big{font-size:clamp(34px,3.35vw,44px);line-height:1.04}
+.pull{--aa:1/1}
+.work{padding-bottom:64px}.front .top{padding-bottom:56px}.tiles{display:grid;gap:16px;margin-top:20px}
+.tiles a{display:flex;flex-direction:column;text-decoration:none;border-radius:18px;overflow:hidden;padding-bottom:18px}
+.tiles img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;display:block;margin-bottom:14px}
+.tiles .d-sedan img{aspect-ratio:16/10}.tiles b{font-weight:900;font-size:24px;line-height:1.15;letter-spacing:-.015em;padding:0 20px}.tiles span{padding:4px 20px 0;line-height:1.35}
+.tiles a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.contact{scroll-margin-top:0}.mail{display:inline-block;margin-top:16px;font-weight:900;font-size:clamp(21px,5.6vw,58px);letter-spacing:-.03em;line-height:1.15;color:#ff9a4d;text-decoration-thickness:.07em;text-underline-offset:.16em}
+footer{padding-top:28px}
+@media(min-width:700px){.pull{--aa:16/9}}
+@media(min-width:900px){.front .bar h1{font-size:30px}.front .bar{height:76px}.tiles{grid-template-columns:repeat(12,1fr);gap:20px}.t7{grid-column:span 7}.t5{grid-column:span 5}.tiles img{aspect-ratio:auto;height:400px}.tiles b{font-size:28px;padding:0 26px}.tiles span{padding:4px 26px 6px}}
 </style>
 </head>
-<body>
+<body class="wide front">
+<header class="bar in"><h1>Dry Run Studio</h1><a class="w" href="#contact">Write to us</a></header>
 <main>
-  <h1>Dry Run Studio</h1>
-  <p class="lead">3D animation for brands, games and YouTube channels. <span>Maps, cutaways, simulations and short stories.</span></p>
-
-  <div class="reel">
-    <video src="reel.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Dry Run Studio reel, 48 seconds"></video>
+  <div class="top in">
+    <figure class="film"><div class="clip t169"><video src="reel.mp4" poster="poster.jpg" controls playsinline  preload="metadata" aria-label="New work from Dry Run Studio, 25 seconds, no sound"></video></div><figcaption class="cap">New work, 25 seconds, no sound.</figcaption></figure>
+    <div class="say"><h2 class="big">3D animation for brands, games and YouTube channels</h2><p class="lead">Maps, cutaways, simulations and short stories.</p></div>
+    <section class="proof">
+      <h2>It’s real 3D. Pull the line.</h2>
+      <p>One frame of <a href="/hole-city/">A hole eats a toy city</a>, finished and with every falling piece in its own colour.</p>
+      <div class="pull" style="--a:var(--aa);--o:28% 50%">
+      <img class="raw" src="front_bare.webp" alt="The same frame as a bare 3D model, every piece in its own colour" loading="lazy" decoding="async"><img class="fin" src="front_finished.webp" alt="Finished frame: a red tower breaks apart over a purple hole" loading="lazy" decoding="async">
+      <span class="l">Finished</span><span class="r">Every piece</span>
+      <i aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M8.5 6 3 12l5.5 6M15.5 6 21 12l-5.5 6"/></svg></b></i>
+      <input type="range" min="0" max="100" value="50" step="2" aria-label="How much of the finished picture you see">
+    </div>
+      <p class="made">One person works here with AI agents. The agents script our scenes, and the person checks every shot. Every frame is rendered in real 3D software such as Blender.</p>
+    </section>
   </div>
-  <p class="caption">Reel, 48 seconds.</p>
-
-  <section class="new">
+  <section class="work in">
     <h2>New work</h2>
     <div class="tiles">
-      <a href="/sedan/"><img src="tile_sedan.jpg" alt="Battle map of Sedan in 3D" width="640" height="480"><b>Sedan, 1 September 1870</b><span>A battle map on the real terrain, 12 seconds.</span></a>
-      <a href="/hole-city/"><img src="tile_hole.jpg" alt="A tower collapses into a hole" width="640" height="480"><b>A hole eats a toy city</b><span>8,666 pieces with real physics, tall and wide.</span></a>
-      <a href="/invisible-dog/"><img src="tile_dog.jpg" alt="Blocky figure under a sign: dog, 1 coin" width="640" height="480"><b>The invisible dog</b><span>A 20-second blocky story with our own figures.</span></a>
+      <a class="d-sedan t7" href="/sedan/"><img src="tile_sedan.jpg" alt="Battle map of Sedan in 3D" width="1280" height="800" loading="lazy"><b>Sedan, 1 September 1870</b><span>A battle map on the real terrain, 12 seconds.</span></a>
+      <a class="d-hole t5" href="/hole-city/"><img src="tile_hole.jpg" alt="Houses fall apart into a purple hole in the street" width="800" height="700" loading="lazy"><b>A hole eats a toy city</b><span>8,666 pieces with real physics, tall and wide.</span></a>
+      <a class="d-dog t5" href="/invisible-dog/"><img src="tile_dog.jpg" alt="Blocky figure with a bin lid on his head, dragged along by an empty dog collar" width="800" height="700" loading="lazy"><b>The invisible dog</b><span>A 20-second blocky story with our own figures.</span></a>
+      <a class="d-games t7" href="/games/"><img src="tile_games.jpg" alt="A cat watches a crowd of wooden pegs" width="1200" height="675" loading="lazy"><b>Three little games</b><span>Play them in your browser.</span></a>
     </div>
-    <p class="play"><a href="/games/">Play three little games in your browser</a></p>
   </section>
-
-  <div class="grid">
-    <section>
-      <h2>What we make</h2>
+  <section class="band">
+  <div class="in">
+    <h2>How it goes</h2>
+    <ol class="steps">
+      <li><div><h3>You send</h3><p>What you need and when.</p></div></li>
+      <li><div><h3>You see a preview</h3><p>Before the final render.</p></div></li>
+      <li><div><h3>You pay</h3><p>The price is fixed before we start.</p></div></li>
+      <li><div><h3>You get the files</h3><p>The shots, rendered and ready to cut.</p></div></li>
+    </ol>
+    <a class="cta" href="#contact">Write to us</a>
+  </div>
+</section>
+  <section class="facts in">
+    <div><h2>What we make</h2>
       <ul>
         <li>Cutaways that show how something works inside: machines, buildings, vehicles.</li>
         <li>Simulations: crowds, falling objects, water, smoke, parachutes.</li>
         <li>Product shots and turntables.</li>
         <li>Small 3D games for a website, a channel or a product.</li>
         <li>3D maps, inserts for explainers and ads, and short stories for YouTube.</li>
-      </ul>
-    </section>
-    <section>
-      <h2>How we work</h2>
-      <p>We deliver the shots rendered and ready to cut. For agencies we work behind the scenes: you keep the client.</p>
-      <p>Tell us what you need, and you get a fixed price before we start.</p>
-      <p>AI agents script our scenes and a person checks every shot. Every frame is rendered in real 3D software such as Blender.</p>
-    </section>
-  </div>
-
-  <section class="contact">
-    <h2>Contact</h2>
-    <p>Tell us what you need and when:</p>
-    <a href="mailto:lifebeforescreens@gmail.com?subject=3D%20shot%20enquiry">lifebeforescreens@gmail.com</a>
+      </ul></div>
+    <div><h2>For agencies</h2>
+      <p>We deliver the shots rendered and ready to cut. We work behind the scenes: you keep the client.</p></div>
   </section>
-
-  <footer>© 2026 Dry Run Studio</footer>
+  <section class="band contact" id="contact">
+    <div class="in"><h2>Tell us what you need and when</h2>
+    <a class="mail" href="mailto:lifebeforescreens@gmail.com?subject=3D%20shot%20enquiry">lifebeforescreens@gmail.com</a></div>
+  </section>
 </main>
+<footer class="in"><p>© 2026 Dry Run Studio</p></footer>
+<script>
+// a big play button on the clip (the browser's own controls come with the first play), and the line you pull across the proof picture
+document.querySelectorAll('.film .clip,.pair .clip').forEach(c=>{const v=c.querySelector('video');if(!v)return;v.controls=false;
+ const b=document.createElement('button');b.className='go';b.type='button';b.setAttribute('aria-label','Play: '+v.getAttribute('aria-label'));b.innerHTML='<b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2c0-1 1.1-1.6 2-1.1l14 8.7c.9.5.9 1.8 0 2.3L7 21.9c-.9.5-2-.1-2-1.1z"/></svg></b>';
+ b.onclick=()=>{v.controls=true;b.remove();const p=v.play();p&&p.catch(()=>{});v.focus({preventScroll:true})};c.append(b);v.addEventListener('play',()=>{v.controls=true;b.remove();document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())})});
+document.querySelectorAll('.pull').forEach(p=>{const r=p.querySelector('input'),L=p.querySelector('.l'),R=p.querySelector('.r');let run=0,used=0;const rest=+(p.dataset.rest||50);
+ const set=x=>{x=Math.max(0,Math.min(100,x));p.style.setProperty('--x',x+'%');r.value=x;L.style.opacity=x<24?0:1;R.style.opacity=x>76?0:1};
+ const at=e=>{const q=p.getBoundingClientRect();set((e.clientX-q.left)/q.width*100)};
+ p.onpointerdown=e=>{if(e.button)return;used=1;cancelAnimationFrame(run);p.setPointerCapture(e.pointerId);at(e)};p.onpointermove=e=>{if(p.hasPointerCapture(e.pointerId))at(e)};
+ r.oninput=()=>{used=1;cancelAnimationFrame(run);set(+r.value)};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+ new IntersectionObserver((s,o)=>{if(!s[0].isIntersecting)return;o.disconnect();if(used)return;const go=()=>{const t0=performance.now(),k=[100,100,16,rest],T=[0,350,1550,2300];
+  const step=t=>{if(used)return;t-=t0;let i=T.findIndex(q=>q>t);if(i<0){set(rest);return}const u=(t-T[i-1]||0)/(T[i]-T[i-1]),e=u*u*(3-2*u);set(k[i-1]+(k[i]-k[i-1])*e);run=requestAnimationFrame(step)};run=requestAnimationFrame(step)};
+  Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(go)},{threshold:.5}).observe(p)});
+</script>
 </body>
 </html>
