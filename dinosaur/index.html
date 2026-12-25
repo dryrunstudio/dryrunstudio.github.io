@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Triceratops skeleton you can put in your room</title>
+<link rel="icon" href="data:,">
+<script type="module" src="model-viewer.min.js"></script>
+<script src="qrcode.js" defer></script>
+<style>
+:root{--wall:#cfd3d1;--wall2:#e6e8e6;--card:#f6f6f2;--ink:#1b1d1c;--soft:#50564f;--line:#b3b8b3;--bone:#8a4b16}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--card);color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.stage{position:relative;background:linear-gradient(var(--wall2),var(--wall) 62%,#b9bebb);height:44vh;height:44svh;min-height:290px}
+model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--bone)}
+.bar{position:absolute;right:12px;top:12px;display:flex;gap:8px}
+.hint{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:15px;color:#3d423d;pointer-events:none}
+.play{min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);background:#ffffffc9;color:var(--ink);font:inherit;font-size:15px;border-radius:3px;cursor:pointer}
+
+.panel{padding:16px 20px 40px;max-width:620px;margin:0 auto}
+h1{font:600 25px/1.2 Georgia,"Iowan Old Style","Times New Roman",serif;margin:0 0 6px;text-wrap:balance}
+.deal{margin:0 0 14px}
+.deal b{font-weight:600}
+h2{font:600 20px/1.25 Georgia,"Iowan Old Style","Times New Roman",serif;margin:34px 0 8px}
+p{margin:0 0 12px}
+fieldset{border:0;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset label{display:block;cursor:pointer}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--ink);font-weight:600}
+fieldset label+label span{border-left:0}
+fieldset input:checked+span{background:var(--ink);color:#fff}
+fieldset input:focus-visible+span,button:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+.go{display:block;width:100%;min-height:56px;border:0;border-radius:3px;background:var(--bone);color:#fff;font-family:inherit;font-weight:600;font-size:19px;line-height:1.2;cursor:pointer}
+.go:hover{background:#6f3a0f}
+.size{margin:12px 0 0;color:var(--soft);font-size:16px;min-height:3em}
+.phone{margin-top:14px;padding:16px;border:1px solid var(--line);background:#fff}
+.phone svg{display:block;width:180px;height:180px;margin:10px 0 0}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+@media (min-width:900px){
+ .wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;align-items:start}
+ .stage{position:sticky;top:0;height:100vh}
+ .panel{padding:34px 36px 48px;max-width:none}
+ h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="stage">
+<model-viewer id="mv" src="triceratops-table.glb" ios-src="triceratops-table.usdz" poster="poster.webp" alt="Triceratops skeleton on a dark plate with the word PREVIEW. It lifts its head, opens its jaw and roars."
+ ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" autoplay camera-orbit="38deg 76deg 86%" min-camera-orbit="auto auto 40%" max-camera-orbit="auto 92deg 140%" field-of-view="26deg" shadow-intensity="1" shadow-softness=".8" exposure="1.15" tone-mapping="neutral" interaction-prompt="none">
+<button slot="ar-button" hidden style="display:none"></button>
+</model-viewer>
+<div class="bar"><button class="play" id="snd" type="button" aria-pressed="false">Play the roar</button><button class="play" id="play" type="button">Pause</button></div>
+<p class="hint" id="hint">Turn it with your finger or the mouse</p>
+</div>
+<div class="panel">
+<h1>A Triceratops skeleton you can put in your room</h1>
+<p class="deal">The full files cost <b>$150</b>. You look first, then pay.</p>
+<fieldset><legend>Size in your room</legend>
+<label><input type="radio" name="s" value="table" checked><span>On the table</span></label>
+<label><input type="radio" name="s" value="life"><span>Life size</span></label>
+</fieldset>
+<button class="go" id="go" type="button">Put it in your room</button>
+<p class="size" id="size"></p>
+<div class="phone" id="phone" hidden><p id="phoneText"></p><div id="qr"></div></div>
+
+<h2>What this is</h2>
+<p>A skeleton for an augmented reality scene in Unity: it turns its head, opens its jaw, roars and settles again. The roar plays here on the page and in the film. In your room it is silent.</p>
+<p>This page shows a light version with 28,000 triangles, small textures and the PREVIEW plate. The one you get has 149,000 triangles, 4096 textures and no plate.</p>
+
+<h2>What you get for $150</h2>
+<ul>
+<li>the rigged skeleton as an FBX, with 15 bones, the animation and the textures inside</li>
+<li>the Blender file</li>
+<li>the 4-second film with the roar, as an MP4</li>
+<li>the still picture in 4K</li>
+</ul>
+<h2>How it goes</h2>
+<ol>
+<li>You look first, here and in your room. If you want to see the full version more closely, answer my mail and I send you pictures of it.</li>
+<li>If you want it, write back to my mail.</li>
+<li>You pay $150 by bank transfer.</li>
+<li>You get the files the same day the money arrives.</li>
+<li>One round of changes is included.</li>
+</ol>
+<h2>What you should know</h2>
+<p>I tested the skeleton in Blender only, not in Unity. I tested this page in browsers on a computer. If the button does nothing on your phone, tell me which phone it is.</p>
+<p>The roar comes from an AI sound tool. If you have your own sound, I put that in.</p>
+<p>In the scan the legs are folded. I set them so that it stands, and the right front foot is the left one mirrored, because the scanned one is damaged. The film and the still were made before that and show mostly the head.</p>
+<footer>
+<p>Bones: Smithsonian Triceratops, released CC0. The Smithsonian has nothing to do with this page.</p>
+<p>Dry Run Studio: one person and AI agents</p>
+</footer>
+</div>
+</main>
+<script type="module">
+const $=i=>document.getElementById(i),mv=$('mv'),go=$('go'),play=$('play');
+const S={table:{t:'One tenth of the real size: 63 cm long and 24 cm high at the back. A table or a piece of floor is enough.',ar:'auto'},
+ life:{t:'Real size: 6.3 m (20 ft 8 in) from beak to tail tip, 2.4 m (7 ft 10 in) high at the back. You need a big room, or go outside.',ar:'fixed'}};
+function set(k){mv.src=`triceratops-${k}.glb`;mv.iosSrc=`triceratops-${k}.usdz`;mv.setAttribute('ar-scale',S[k].ar);$('size').textContent=S[k].t}
+document.querySelectorAll('input[name=s]').forEach(r=>{r.addEventListener('change',()=>set(r.value));if(r.checked)$('size').textContent=S[r.value].t;if(r.checked&&r.value!='table')set(r.value)});
+play.onclick=()=>{if(mv.paused){mv.play();play.textContent='Pause'}else{mv.pause();play.textContent='Play'}};
+// the roar runs with the movement: it starts again with every round of the animation
+const snd=$('snd'),au=new Audio();au.src='roar.mp3';let on=false,last=0,fix=0;
+fetch('roar.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(!on)au.src=URL.createObjectURL(b)}).catch(()=>{});
+const stop=()=>{on=false;au.pause();snd.textContent='Play the roar';snd.setAttribute('aria-pressed','false')};
+snd.onclick=()=>{if(on)return stop();if(!mv.loaded)return;on=true;last=0;mv.currentTime=0;mv.play();play.textContent='Pause';au.currentTime=0;au.play().catch(stop);snd.textContent='Sound off';snd.setAttribute('aria-pressed','true')};
+(function tick(){requestAnimationFrame(tick);if(!on)return;const t=mv.currentTime%(mv.duration||1e9);
+ if(mv.paused){au.pause()}else if(t<last-1){au.currentTime=t;au.play().catch(stop)}else if(au.paused&&!au.ended&&t<3.8){au.currentTime=t;au.play().catch(stop)}
+ else if(!au.paused&&!au.seeking&&au.readyState>2&&Math.abs(au.currentTime-t)>.15&&t<3.8&&performance.now()-fix>700){fix=performance.now();au.currentTime=t}
+ last=t})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
+mv.addEventListener('camera-change',e=>{if(e.detail.source==='user-interaction')$('hint').hidden=true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){mv.removeAttribute('autoplay');play.textContent='Play'}
+const small=matchMedia('(pointer: coarse)').matches;
+function help(t,qr){$('phoneText').textContent=t;$('phone').hidden=false;const q=$('qr');q.textContent='';
+ if(qr&&/^https?:/.test(location.protocol)&&window.qrcode){const c=qrcode(0,'M');c.addData(location.href.split('#')[0]);c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:8,scalable:true,alt:'QR code with the address of this page'})}
+ $('phone').scrollIntoView({block:'nearest',behavior:'smooth'})}
+go.onclick=()=>{if(on)stop();if(!mv.loaded)return help('One moment, the skeleton is still loading. Press the button again.');
+ if(mv.canActivateAR){$('phone').hidden=true;mv.activateAR()}
+ else if(small)help('This browser cannot do it. Open the page in Safari on an iPhone, or in Chrome on an Android phone.');
+ else help('This needs a phone. Point its camera at this code, open the page there and press the same button.',true)};
+mv.addEventListener('ar-status',e=>{if(e.detail.status==='failed')help('Your phone could not start it. Try Safari on an iPhone, or Chrome on an Android phone.')});
+</script>
+</body>
+</html>
