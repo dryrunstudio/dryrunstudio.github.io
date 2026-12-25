@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Middernacht in je straat</title>
+<meta name="description" content="Typ je postcode en huisnummer en je staat 's nachts voor je eigen deur, in 3D. Het vuurwerk ligt klaar. Alleen op je scherm.">
+<meta name="theme-color" content="#070c1c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://dryrunstudio.github.io/middernacht/">
+<meta property="og:title" content="Middernacht in je straat">
+<meta property="og:description" content="Typ je postcode en huisnummer en steek vuurwerk af voor je eigen deur. In 3D, op je scherm.">
+<meta property="og:image" content="https://dryrunstudio.github.io/middernacht/poster.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Een stille straat in de nacht, met één grote vuurpijl die vanaf een stoep de lucht in gaat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dryrunstudio.github.io/middernacht/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='6' width='32' height='20' rx='3' fill='%2317479e'/%3E%3Crect x='2' y='8' width='28' height='16' rx='1.5' fill='none' stroke='%23f3f5ef' stroke-width='1.5'/%3E%3Cpath d='M12 13l4-2v10' fill='none' stroke='%23f3f5ef' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="src/letters/muuranker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="src/letters/barlow-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/stijl.css">
+<script>if (location.hash.length > 5) document.documentElement.classList.add('link');</script>
+<link rel="modulepreload" href="src/app.js">
+<link rel="modulepreload" href="src/three.min.js">
+<link rel="modulepreload" href="src/geluid.js">
+</head>
+<body data-staat="voor">
+<div id="prent" aria-hidden="true"></div>
+<canvas id="doek" tabindex="-1" role="img" aria-label="Een straat in de nacht"></canvas>
+<div id="waas" aria-hidden="true"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<filter id="krijt" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" result="d"/><feComponentTransfer in="r" result="g"><feFuncA type="linear" slope="-3.2" intercept="2.75"/></feComponentTransfer><feComposite in="d" in2="g" operator="in"/></filter>
+<symbol id="i-vuurpijl" viewBox="0 0 48 48"><path d="M31 5l5 8v13h-10V13z"/><path d="M31 26v18"/><path class="k" d="M24 30l-4 5M25 36l-7 8M38 30l4 5"/></symbol>
+<symbol id="i-gillende" viewBox="0 0 48 48"><path d="M10 44c10-1 14-5 11-9s-10-2-9 4 16 1 18-7-9-10-11-4 12 5 16-5"/><path class="k" d="M35 17l3-9M40 20l6-4M30 14l-3-7"/></symbol>
+<symbol id="i-fontein" viewBox="0 0 48 48"><path d="M17 44l5-14h4l5 14z"/><path class="k" d="M24 25V5M21 25C20 14 16 11 9 12M27 25c1-11 5-14 12-13M19 26c-3-6-6-7-12-5M29 26c3-6 6-7 12-5"/></symbol>
+<symbol id="i-cakebox" viewBox="0 0 48 48"><path d="M8 26h32v18H8zM8 33h32"/><path class="k" d="M13 21L8 9M21 21l-2-16M29 21l2-16M37 21l5-12"/></symbol>
+<symbol id="i-sterretje" viewBox="0 0 48 48"><path d="M12 45l12-23"/><path class="k" d="M27 14V3M32 17l8-8M33 22h11M32 27l7 6M22 15l-6-8M20 20l-9-2"/></symbol>
+<symbol id="i-naam" viewBox="0 0 48 48"><path d="M6 14v20M6 24h10M16 14v20"/><circle cx="26" cy="28" r="6"/><path d="M38 22v12"/><path class="k" d="M38 13v2M4 42h38"/></symbol>
+</svg>
+<nav id="taal" aria-label="Taal"><button type="button" lang="nl" data-taal="nl" aria-pressed="true">nl</button><button type="button" lang="en" data-taal="en" aria-pressed="false">en</button><button type="button" lang="de" data-taal="de" aria-pressed="false">de</button></nav>
+<main id="voor">
+<h1 id="titel"><span>Middernacht</span> <span>in je straat</span></h1>
+<p id="kop">Zelf vuurwerk afsteken mag niet meer. Hier nog wel.</p>
+<form id="zoek" novalidate autocomplete="off">
+<p id="fout" role="alert"></p>
+<div class="bord veld">
+<label for="adres" class="oor" data-w="veld">Postcode en huisnummer</label>
+<input id="adres" name="adres" type="text" inputmode="text" enterkeyhint="go" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="80" placeholder="Postcode en huisnummer" role="combobox" aria-expanded="false" aria-controls="lijst" aria-autocomplete="list" aria-describedby="fout">
+<ul id="lijst" role="listbox" aria-label="Gevonden adressen" hidden></ul>
+</div>
+<button class="plaat groot" type="submit" data-w="knop">Naar mijn straat</button>
+</form>
+<button class="los" id="gracht" type="button" data-w="gracht">Eerst even kijken op de Herengracht</button>
+</main>
+<footer id="voet"><p data-w="onder">Geen cookies. Je adres gaat naar de kaartdienst van de overheid, wij zien het niet.</p><p data-w="maker">Gemaakt door Dry Run Studio: een mens en een heleboel AI-agents.</p><button class="los" id="over-knop" type="button" data-w="over">Over deze pagina</button></footer>
+<header id="mast">
+<div class="stel"><span class="bord naam" id="straatnaam"></span><span class="plaat nr" id="huisnr"></span></div>
+<p id="plaats"></p>
+<button class="los" id="anders" type="button" data-w="anders">Andere straat</button>
+<p id="tijd" role="timer"><span id="tijd-dagen"></span> <span id="tijd-klok"></span></p>
+</header>
+<div id="hoek">
+<button type="button" class="los schakel" id="hond" role="switch" aria-checked="false"><span data-w="hond">Voor de hond</span><i></i></button>
+<button type="button" class="los" id="stuur" data-w="stuur">Stuur door</button>
+<button type="button" class="los" id="tv" data-w="tv">Op de tv</button>
+<button type="button" class="los klein" id="over-2" data-w="over">Over deze pagina</button>
+</div>
+<p id="zeg" role="status" aria-live="polite"></p>
+<div id="cijfer" aria-hidden="true"></div>
+<button id="post" class="plaat" type="button" hidden></button>
+<section id="straks" aria-label="Vuurwerk">
+<button class="plaat" id="twaalf" type="button" data-w="twaalf">Doe alsof het middernacht is</button>
+<div id="tegels" role="group" aria-label="Vuurwerk kiezen"></div>
+</section>
+<form id="schrijf" novalidate autocomplete="off" hidden>
+<div class="bord veld"><label for="tekst" data-w="naamVraag">Wat moet er in de lucht staan?</label>
+<input id="tekst" type="text" maxlength="60" enterkeyhint="send" autocomplete="off" spellcheck="false" aria-describedby="tekst-rest"></div>
+<p id="tekst-rest" aria-live="polite"></p>
+<div class="rij"><button class="plaat" type="submit" data-w="naamKnop">Schrijf het in de lucht</button><button class="los" id="schrijf-weg" type="button" data-w="sluit">Sluiten</button></div>
+</form>
+<button class="los" id="stop" type="button" data-w="stop">Stoppen</button>
+<p id="tv-bron" data-w="kaart">Kaart: Kadaster / PDOK, CC BY 4.0</p>
+<section id="eind" tabindex="-1" aria-labelledby="eind-straat">
+<div class="stel" id="eind-straat"><span class="bord naam"></span><span class="plaat nr"></span></div>
+<p id="eind-tel"></p>
+<button class="plaat groot" id="buren" type="button" data-w="buren">Stuur naar je buren</button>
+<p id="in-link" data-w="inLink">Je adres staat in de link.</p>
+<div class="rij"><button class="los" id="foto" type="button" data-w="foto">Bewaar de foto</button><button class="los" id="nog" type="button" data-w="nog">Nog een keer</button><button class="los" id="anders2" type="button" data-w="anders">Andere straat</button></div>
+<!-- "Vraag het ons" is off until the studio page starts with one Dutch line and an address to write to; the words are still in woorden.js (zaak, zaakLink) -->
+<p id="bron"><button class="los klein" id="over-3" type="button" data-w="over">Over deze pagina</button> <span data-w="kaart">Kaart: Kadaster / PDOK, CC BY 4.0</span></p>
+</section>
+<dialog id="plaatje" aria-labelledby="plaatje-t"><p id="plaatje-t" data-w="fotoHoud"></p><img alt=""><button class="plaat" type="button" data-w="sluit">Sluiten</button></dialog>
+<dialog id="over"><div id="over-tekst"></div><button class="plaat" type="button" id="over-dicht" data-w="sluit">Sluiten</button></dialog>
+<noscript><p id="zonder">Deze straat bestaat alleen met JavaScript aan. Zet het even aan, dan gaan de lampen ook aan.</p></noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
