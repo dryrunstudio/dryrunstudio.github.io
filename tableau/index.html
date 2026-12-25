@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L'hôtel du renard, tableau en relief 100 × 50 cm</title>
+<meta name="description" content="Essai de reverspective : modèle 3D, film et aperçu des fichiers.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--mur:#262b33;--mur2:#1c2027;--creme:#f1e6cf;--gris:#a9b0b9;--vermillon:#e4552f;--safran:#e0a138;--trait:#3b424d}
+*{box-sizing:border-box}
+html{background:var(--mur2);color:var(--creme);font:400 18px/1.55 Fira,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+.scene{position:relative;height:min(84svh,800px);min-height:430px;background:var(--mur);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:ew-resize}
+.scene img.secours{position:absolute;inset:0;margin:auto;width:86%;max-width:1000px;display:none}
+.titre{position:absolute;left:0;right:0;top:0;padding:26px clamp(20px,5vw,72px) 0;pointer-events:none}
+h1{font-size:clamp(28px,3.6vw,46px);line-height:1.08;margin:0;font-weight:600;letter-spacing:-.01em}
+.titre p{margin:8px 0 0;color:var(--gris);max-width:15em}
+.commandes{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 20px}
+button{font:600 17px/1 Fira,system-ui,sans-serif;color:#1c2027;background:var(--creme);border:0;border-radius:4px;padding:15px 22px;min-height:48px;cursor:pointer}
+button.second{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px var(--gris)}
+button:hover{background:#fff}button.second:hover{background:#323944}
+button:focus-visible,video:focus-visible{outline:3px solid var(--safran);outline-offset:3px}
+main{max-width:1080px;margin:0 auto;padding:64px clamp(20px,5vw,48px) 40px}
+section+section{margin-top:72px}
+h2{font-size:clamp(23px,2.4vw,31px);line-height:1.2;margin:0 0 16px;font-weight:600}
+p{margin:0 0 14px;max-width:62ch}
+.petit{color:var(--gris);font-size:16px}
+video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#000;border-radius:3px}
+video+p{margin-top:14px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+ul{margin:0;padding:0;list-style:none}
+li{padding:12px 0;border-top:1px solid var(--trait)}
+li b{font-weight:600;color:#fff}
+.apercus{display:grid;grid-template-columns:1.62fr 1.5fr 1fr;gap:18px;align-items:start}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:3px}
+figcaption{color:var(--gris);font-size:15px;margin-top:8px;line-height:1.4}
+.prix{font-size:clamp(40px,5vw,60px);line-height:1;font-weight:600;color:var(--safran);margin:0 0 18px}
+footer{max-width:1080px;margin:0 auto;padding:26px clamp(20px,5vw,48px) 48px;color:var(--gris);font-size:16px}
+@media(max-width:760px){.titre p{max-width:none}html{font-size:17px}.scene{height:74svh}.deux,.apercus{grid-template-columns:1fr}main{padding-top:44px}section+section{margin-top:54px}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <canvas id="c" aria-label="Le tableau en relief en 3D. Les flèches gauche et droite le font tourner." tabindex="0" role="img"></canvas>
+  <img class="secours" src="img/face.jpg" alt="Le tableau vu de face : deux couloirs d'hôtel, un renard au fond de chacun">
+  <div class="titre"><h1>L'hôtel du renard</h1><p>Bougez la souris ou glissez le doigt : les couloirs pivotent, le tableau reste au mur.</p></div>
+  <div class="commandes"><button id="cote" type="button" aria-pressed="false">Voir de côté</button><button id="tilt" class="second" type="button" hidden>Incliner le téléphone</button></div>
+</div>
+<main>
+<section>
+  <h2>Le passage d'un visiteur, en 10 secondes</h2>
+  <video src="film/reverspective_large.mp4" poster="img/poster.jpg" controls muted loop playsinline preload="metadata" width="1920" height="1080"></video>
+  <p class="petit">Image de synthèse, sans son : rien n'est encore fabriqué. Le film utilise le modèle et les stickers aux cotes de fabrication, 100 × 50 cm. Le tableau est accroché à hauteur des yeux. Pour la vue de côté, la caméra monte d'environ 85 cm afin de montrer les deux reliefs.</p>
+</section>
+<section class="deux">
+  <div>
+    <h2>Pourquoi ça marche</h2>
+    <p>Chaque couloir est une pyramide tronquée qui sort du mur de 14 cm. Le fond du couloir est imprimé sur la partie la plus proche de vous. Quand vous passez devant, votre œil lit donc le mouvement à l'envers et le couloir semble tourner.</p>
+    <p>À gauche il fait nuit et le renard vous regarde. À droite il fait jour et il regarde la mer. On repasse devant pour vérifier.</p>
+  </div>
+  <div>
+    <h2>Ce qui est calculé</h2>
+    <ul>
+      <li>L'image est exacte pour un œil à <b>2 m</b> du mur et <b>1,60 m</b> du sol. L'effet est prévu de 1,2 à 4 m ; avec deux yeux, il est le plus fort à partir de 2 m environ.</li>
+      <li>Aucune face n'est cachée de <b>45° à gauche</b> à <b>45° à droite</b>. Au-delà, on commence à voir le relief : c'est la surprise.</li>
+      <li>Épaisseur totale : <b>15 cm</b>, plaque de base comprise.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>Ce que vous recevez</h2>
+  <div class="apercus">
+    <figure><img src="img/stickers.jpg" loading="lazy" width="1000" height="620" alt="Aperçu de trois stickers avec trait de coupe et repères"><figcaption>10 stickers en PDF à l'échelle 1, 300 dpi, fond perdu 3 mm, trait de coupe, flèche et repères de pose</figcaption></figure>
+    <figure><img src="img/panneaux.jpg" loading="lazy" width="900" height="640" alt="Aperçu des panneaux numérotés avec les angles de biseau"><figcaption>10 panneaux Forex en DXF et PDF, numérotés, avec les angles de biseau</figcaption></figure>
+    <figure><img src="img/fiche.jpg" loading="lazy" width="700" height="990" alt="Aperçu de la fiche de montage A4"><figcaption>La fiche de montage sur une page A4</figcaption></figure>
+  </div>
+  <ul style="margin-top:28px">
+    <li><b>Le modèle 3D</b> en STL et OBJ, coque fermée de 3 mm, entier et coupé en 8 pièces pour une imprimante de 256 mm</li>
+    <li><b>Les fichiers sources</b> Blender : le relief, la salle et les deux couloirs</li>
+    <li><b>Une variante du dessin</b> comprise : autres couleurs, autre lieu ou autre animal, puis deux séries de petites retouches</li>
+  </ul>
+</section>
+<section class="deux">
+  <div>
+    <h2>Prix et déroulement</h2>
+    <p class="prix">200 €</p>
+    <p>Vous voyez d'abord tout en basse définition. Si le résultat vous plaît, vous payez par virement, puis vous recevez les fichiers complets le jour même.</p>
+    <p>Délai : 5 jours ouvrés après votre accord.</p>
+    <p>Nous n'imprimons pas nous-mêmes. Pour la version fabriquée, nous préparons la commande et vous la passez à un imprimeur près de chez vous.</p>
+  </div>
+  <div>
+    <h2>Matière et lumière</h2>
+    <ul>
+      <li><b>Forex 5 mm</b> : notre conseil. Léger, plat, facile à couper et à recouvrir.</li>
+      <li><b>Bois</b> : les mêmes découpes conviennent en 5 mm d'épaisseur. Pour une autre épaisseur, nous recalculons les biseaux.</li>
+      <li><b>Impression 3D</b> : possible en 8 pièces, plus longue à poncer et à raccorder.</li>
+      <li><b>Lumière</b> : large, douce et de face. Un spot de côté dessine des ombres sur le relief et casse l'illusion.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>Dry Run Studio : une personne et des agents IA</footer>
+<script src="js/three.local.js"></script>
+<script src="js/image.js"></script>
+<script src="js/relief.js"></script>
+</body>
+</html>
