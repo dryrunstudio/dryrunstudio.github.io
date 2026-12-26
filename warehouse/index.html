@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9e9df">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Open the building · a concept for a commercial builder</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#17201f;--paper:#f6f5ee;--accent:#eb541c;--rule:#c5c6bd;--muted:#535a54;--head:#152326;--ramp:0;--rail:clamp(110px,9vw,162px)}
+body{margin:0;font:16px/1.35 Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{color:inherit;background:transparent;font:inherit;border:0;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #0064f6;outline-offset:4px}
+button svg{display:block;flex-shrink:0}
+button:hover .tip{transform:translate(3px,-3px)}
+.sr{position:absolute;top:0;left:0;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mini{font:600 clamp(11px,.82vw,15px)/1.24 'Courier New',monospace;text-transform:uppercase;letter-spacing:.065em}
+.intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:44vw;height:calc(100svh - var(--rail));max-height:61vw;background:#c9dbe0}
+header{position:absolute;z-index:5;inset:0 4.65% auto;height:clamp(65px,6.1vw,120px);display:flex;align-items:center;justify-content:space-between;color:var(--head)}
+.subject{display:flex;align-items:center;gap:1.55vw;font-size:clamp(17px,1.56vw,34px);line-height:1;letter-spacing:-.052em;font-weight:700}
+.badge{display:inline-flex;align-items:center;border-left:1px solid currentColor;padding:.2em 0 .2em 1.55vw;font-size:clamp(10px,.72vw,14px)}
+#light{display:inline-flex;align-items:center;gap:.7em;min-height:44px;font-size:clamp(13px,1vw,18px);font-weight:600;letter-spacing:-.02em}
+#light svg{width:1.34em;height:1.34em}
+#light:hover span{border-bottom-color:currentColor}
+#light span{border-bottom:1px solid transparent}
+.crop{width:100%;flex:none}
+.frame{position:relative;width:100%;aspect-ratio:1600/760;flex:none}
+.drawing{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.copy{position:absolute;left:4.65%;top:29.4%;width:35%;z-index:2;pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:.8em;margin:0 0 1.4vw}
+.eyebrow:before{content:"";width:.8em;height:.8em;background:var(--accent)}
+h1{font-size:clamp(49px,6.05vw,145px);font-weight:700;line-height:.9;letter-spacing:-.064em;margin:0 0 1.48vw -.05em}
+h1 span{display:block}
+h1 .dot{display:inline;color:var(--accent)}
+.explain{font-size:clamp(14px,1.16vw,27px);line-height:1.36;letter-spacing:-.018em;max-width:22em;margin:0;text-wrap:pretty}
+#grip{position:absolute;z-index:3;left:43.75%;width:43.75%;top:25%;height:54%;touch-action:none;cursor:grab}
+#grip:active{cursor:grabbing}
+#grip:focus-visible{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 7px #173543}
+#lift{position:absolute;z-index:4;left:65.625%;top:89%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.93em;justify-content:center;white-space:nowrap;font-size:clamp(14px,1.08vw,24px);font-weight:600;letter-spacing:-.018em;color:#fff;background:#18211f;border-radius:100px;padding:.89em 1.55em;min-height:46px;box-shadow:0 4px 10px #12191524;transition:background .22s}
+#lift svg{height:1.22em;width:1.22em;transition:transform .35s}
+#lift:hover,#lift:focus-visible{background:#000}
+#lift[aria-expanded=true] svg{transform:rotate(180deg)}
+#lift:hover svg{transform:translateY(-3px)}
+#lift[aria-expanded=true]:hover svg{transform:rotate(180deg) translateY(-3px)}
+#hint{position:absolute;z-index:4;left:65.625%;top:95%;transform:translateX(-50%);font:500 clamp(11px,.81vw,16px)/1.2 Arial,sans-serif;letter-spacing:.005em;color:var(--ink);white-space:nowrap}
+nav{display:grid;grid-template-columns:16% repeat(3,1fr);align-content:stretch;min-height:var(--rail);background:var(--paper);padding:0 4.65%;border-top:1px solid #1d272131}
+.index{display:flex;flex-direction:column;justify-content:center;gap:.55em}
+.index .num{font-size:clamp(17px,1.4vw,25px);font-weight:600;letter-spacing:-.05em}
+.index .num span{font-weight:400;color:var(--muted)}
+.choice{display:flex;align-items:center;gap:1.55vw;position:relative;justify-content:flex-start;padding:0 2.45vw;text-align:left;transition:background .2s}
+.choice:before{content:"";height:45%;width:1px;position:absolute;left:0;top:27.5%;background:var(--rule)}
+.choice:after{content:"";background:var(--accent);height:5px;width:100%;position:absolute;top:-1px;left:0;transform-origin:0 0;transform:scaleX(0);transition:transform .28s}
+.choice[aria-pressed=true]:after{transform:scaleX(1)}
+.choice:hover{background:#8080800d}
+.choice:focus-visible{outline-offset:-5px}
+.choice .mini{display:block;color:var(--muted);font-size:clamp(10px,.74vw,14px);margin-bottom:.55em}
+.name{font-weight:600;font-size:clamp(17px,1.59vw,33px);letter-spacing:-.05em;line-height:1}
+.choice .tip{width:1.35vw;height:1.35vw;margin-left:auto;transition:transform .2s}
+.choice .facade{width:3.85vw;min-width:40px;height:auto;stroke-width:1.6;fill:none;stroke:currentColor;stroke-linecap:square}
+.choice .accent{fill:transparent}
+.choice[aria-pressed=true] .accent{fill:var(--accent);stroke:var(--accent)}
+.choice[aria-pressed=true] .tip{visibility:hidden}
+.choice[aria-pressed=false] .facade{opacity:.72}
+.nightOnly{opacity:0}
+.dayOnly{opacity:1}
+.nightOnly,.dayOnly{transition:opacity .55s}
+#truck{transform:translateX(-25px)}
+body[data-open=true] #truck{transform:translateX(58px);transition:transform 1.45s cubic-bezier(.44,.07,.29,1)}
+body[data-open=true] .green{fill:#63f59e}
+body[data-open=true] .red{fill:#612920}
+.spill{opacity:0;transition:opacity .65s}
+body[data-night=true][data-open=true] .spill{opacity:.68}
+body[data-night=true]{--head:#f7f5eb;--ink:#fff9ed;--paper:#172124;--muted:#c0cbc7;--rule:#455055}
+body[data-night=true] .nightOnly{opacity:1}
+body[data-night=true] .dayOnly{opacity:0}
+body[data-night=true] #lift{background:#f9f6ec;color:#162120}
+body[data-night=true] #lift:hover{background:white}
+body[data-night=true] .eyebrow:before,body[data-night=true] .choice[aria-pressed=true]:after{background:#ffaa52}
+body[data-night=true] .dot{color:#ffaa52}
+@media(min-width:2050px){h1{font-size:6.05vw}.explain{font-size:1.16vw}}
+@media(max-width:1000px){.choice{gap:1.2vw;padding-inline:1.85vw}.choice .tip{display:none}.explain{font-size:1.42vw}.mini{font-size:10px}#hint{display:none}header{height:6vw}}
+@media(max-width:820px) and (orientation:portrait),(max-width:710px){
+ :root{--rail:110px}
+ .intro{height:auto;max-height:none;min-height:0;display:block;overflow:visible;background:var(--paper)}
+ header{position:relative;inset:auto;height:clamp(62px,9.3vw,80px);margin:0 5.3%;border-bottom:1px solid var(--rule);color:var(--ink)}
+ .subject{font-size:clamp(15.5px,4.6vw,23px)}
+ .badge{display:none}
+ #light{font-size:13px;gap:.42em}
+ .copy{position:relative;inset:auto;width:auto;margin:auto;padding:clamp(22px,3.8vh,38px) 5.3% clamp(18px,3.3vh,33px);background:var(--paper)}
+ .eyebrow{margin-bottom:13px;font-size:11px}
+ .eyebrow:after{content:"•   Concept by Dry Run Studio";white-space:pre}
+ h1{font-size:clamp(43px,11.8vw,72px);line-height:.94;margin-bottom:12px}
+ h1 span{display:inline}
+ .explain{font-size:clamp(14px,3.7vw,18px);max-width:31em;min-height:2.72em}
+ .crop{position:relative;overflow:hidden;width:100%;aspect-ratio:950/736}
+ .frame{position:absolute;width:168.421053%;left:-60.526316%;top:-2%}
+ #lift{font-size:14px;min-height:44px;top:89.5%;padding:.69em 1.35em}
+ nav{grid-template-columns:repeat(3,1fr);min-height:var(--rail);padding:0}
+ .index{display:none}.choice{gap:10px;text-align:center;flex-direction:column;justify-content:center;padding:11px 1vw}
+ .choice .mini{display:none}.choice .facade{width:44px;min-width:0}.choice .tip{display:none}
+ .name{font-size:clamp(14px,3.92vw,19px);letter-spacing:-.045em}
+ .choice:after{height:4px}
+}
+@media(max-width:375px){.subject{font-size:15px}.eyebrow{font-size:9.5px}h1{font-size:11.5vw}#lift{min-height:40px;font-size:13px}}
+@media(max-width:710px) and (max-aspect-ratio: 5/9){
+ main{display:flex;flex-direction:column;min-height:100svh}
+ .intro{flex:1;display:flex;align-items:stretch;flex-direction:column}
+ .copy{display:flex;flex:1;flex-direction:column;justify-content:center;margin:0;padding:5.7vw 5.3%}
+ .eyebrow{margin-bottom:4vw}
+ h1{font-size:16.5vw;line-height:.9;margin-bottom:4vw}
+ h1 span{display:block}
+ .explain{font-size:clamp(14px,4.2vw,21px)}
+ .crop{aspect-ratio:950/801}
+ .frame{top:3.3%}
+ nav{min-height:clamp(103px,14svh,148px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="intro" aria-label="Interactive commercial building">
+<header>
+<div class="subject">Commercial construction<span class="mini badge">Concept by Dry Run Studio</span></div>
+<button id="light" type="button" aria-label="Night lighting" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="dayOnly" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="nightOnly"><circle cx="12" cy="12" r="4.3"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M19 5L17.5 6.5M6.5 17.5L5 19"/></g></svg>
+<span>Night view</span></button>
+</header>
+<div id="copy" class="copy">
+<p class="mini eyebrow" id="kicker">01 &nbsp;/&nbsp; Logistics</p>
+<h1 id="title"><span>Distribution</span> <span>hall<span class="dot">.</span></span></h1>
+<p class="explain" id="desc">Open the loading bay to see how goods move from storage to dispatch.</p>
+</div>
+<div class="crop">
+<div class="frame">
+<svg class="drawing" id="scene" viewBox="0 0 1600 760" role="img" aria-labelledby="pictureTitle">
+<title id="pictureTitle">Illustrated commercial building with a rolling shutter</title>
+<defs id="art"></defs>
+<g id="outside"></g>
+<svg x="700" y="190" width="700" height="410" viewBox="0 0 700 410" overflow="hidden">
+<g id="room"></g>
+<g id="shutter"></g>
+</svg>
+<g id="front"></g>
+</svg>
+<button type="button" id="grip" aria-label="Lift or lower the shutter" aria-controls="desc" aria-expanded="false" aria-describedby="help"></button>
+<button type="button" id="lift" aria-expanded="false" aria-controls="desc">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M4.6 11.4L12 4l7.4 7.4"/></svg>
+<span>Lift the door</span></button>
+<span id="hint">or drag the shutter up</span>
+</div>
+</div>
+</section>
+<nav aria-label="Explore a building type">
+<div class="index"><span class="mini">Project index</span><span class="num"><b id="num">01</b> <span>/ 03</span></span></div>
+<button type="button" class="choice" aria-pressed="true" aria-label="Distribution hall, logistics">
+<svg class="facade" aria-hidden="true" viewBox="0 0 64 48"><path d="M2 41H62M5 41V14L32 5L59 14V41M5 18H59"/><path class="accent" d="M13 41V25H26V41ZM38 41V25H51V41Z"/><path d="M13 29H26M38 29H51"/></svg>
+<span><span class="mini">01 &nbsp; Logistics</span><span class="name">Distribution</span></span>
+<svg class="tip" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M5 3H17V15"/></svg></button>
+<button type="button" class="choice" aria-pressed="false" aria-label="Assembly plant, industry">
+<svg class="facade" aria-hidden="true" viewBox="0 0 64 48"><path d="M2 41H62M5 41V23L23 14V23L41 14V23H59V41M47 23V5H54V23"/><path class="accent" d="M12 41V29H22V41ZM28 41V29H38V41ZM44 41V29H54V41Z"/></svg>
+<span><span class="mini">02 &nbsp; Industry</span><span class="name">Assembly</span></span>
+<svg class="tip" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M5 3H17V15"/></svg></button>
+<button type="button" class="choice" aria-pressed="false" aria-label="Trade showroom, retail">
+<svg class="facade" aria-hidden="true" viewBox="0 0 64 48"><path d="M2 41H62M7 41V18H57V41M4 10H60V18H4Z"/><path class="accent" d="M14 24H26V36H14ZM38 24H50V36H38Z"/><path d="M32 18V41M7 41H57"/></svg>
+<span><span class="mini">03 &nbsp; Retail</span><span class="name">Showroom</span></span>
+<svg class="tip" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 17 3M5 3H17V15"/></svg></button>
+</nav>
+</main>
+<p class="sr" id="help">Click or drag the shutter. Use the up and down arrow keys to open or close it.</p>
+<div aria-live="polite" class="sr" id="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const small=matchMedia('(max-width:820px) and (orientation:portrait),(max-width:710px)');
+function arrange(){
+ const holder=small.matches?document.querySelector('.intro'):document.querySelector('.frame');
+ holder.insertBefore($('copy'),small.matches?document.querySelector('.crop'):$('scene'));
+}
+small.addEventListener('change',arrange);
+arrange();
+
+// All geometry and textures are drawn locally. The facade spans 1600 drawing units.
+const rect=(x,y,w,h,c,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${a}/>`;
+const dot=(x,y,r,c,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${a}/>`;
+const path=(d,c='none',s='none',w=1,a='')=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" ${a}/>`;
+const L=(x,y,x2,y2,c,w=1,a='')=>path(`M${x} ${y}L${x2} ${y2}`,'none',c,w,a);
+const group=(s,attrs)=>`<g ${attrs}>${s}</g>`;
+const move=(s,x,y,scale=1)=>group(s,`transform="translate(${x} ${y}) scale(${scale})"`);
+const rep=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+const opacity=o=>`opacity="${o}"`;
+const G=id=>`url(#${id})`;
+const stops=a=>a.map((pair,i)=>{const [c,o=1,pos=i/(a.length-1)]=typeof pair==='string'?[pair]:pair;return `<stop offset="${pos}" stop-color="${c}" stop-opacity="${o}"/>`}).join('');
+const grad=(id,colors,x='0',y='1')=>`<linearGradient id="${id}" x2="${x}" y2="${y}">${stops(colors)}</linearGradient>`;
+const glow=(id,c,o=1)=>`<radialGradient id="${id}">${stops([ [c,o],[c,0]])}</radialGradient>`;
+let seed=2195;
+function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function grain(){
+ const surface=document.createElement('canvas'),s=220;
+ surface.width=surface.height=s;
+ const ctx=surface.getContext('2d'),img=ctx.createImageData(s,s);
+ for(let i=0;i<img.data.length;i+=4){
+  const value=rand()>.51?255:0;
+  img.data[i]=img.data[i+1]=img.data[i+2]=value;img.data[i+3]=Math.floor(rand()*37);
+ }
+ ctx.putImageData(img,0,0);
+ return `<pattern id="grain" patternUnits="userSpaceOnUse" width="160" height="160"><image width="160" height="160" href="${surface.toDataURL()}"/></pattern>`;
+}
+$('art').innerHTML=grain()+
+ grad('sky',['#78a6b8','#a7c7d2','#ede8d5'])+
+ grad('blueHour',['#0c182b','#203858','#b19291'])+
+ grad('cement',['#cfcabe','#ede9dc','#e3dfd2','#d5d2c8'],'1','.17')+
+ grad('apron',['#99988f','#bdbbb1','#ceccc4','#b9b7ac'])+
+ grad('twilight',['#101d24','#333944','#17212a'])+
+ grad('cladding',['#3f494b','#2b3539','#202a2d'],'1','0')+
+ grad('steel',['#6b7374','#bcc1b8','#7d8582','#4d5453','#464d50'],'1','0')+
+ grad('blackSteel',['#191e1f','#424a47','#282f2e','#0f1717'],'1','0')+
+ grad('safety',['#f09b12','#ffce63','#e08712','#9d4511','#74300c'],'1','0')+
+ grad('glass',['#a6c1ca','#667f84','#2b4248'])+
+ grad('glassNight',['#516981','#232e3b','#1c252d'])+
+ grad('blade',[ ['#fff',.25],['#fff',0,.23],['#330e00',.05,.77],['#1b0803',.35]])+
+ grad('ledge',[ ['#090e10',.7],['#050708',0]])+
+ grad('wash',[ ['#fff4bf',.4],['#f5cb91',0]])+
+ grad('floor',['#8a9491','#b9c1bb','#dddacd'])+
+ grad('span',['#172425','#50605d','#85928b'])+
+ grad('crane',['#ffbd41','#e5890d','#a84e09'])+
+ grad('wood',['#f3bf85','#a55a32'],'1','1')+
+ grad('seat',['#e79464','#c24821','#8f301b'])+
+ grad('sunbeam',[ ['#fff7d4',.43],['#fff8df',0]],'-.2','1')+
+ glow('lit','#fff0ad')+glow('beam','#ffdb95',.64)+glow('white','#fffde8',.63)+
+ `<pattern id="ribs" patternUnits="userSpaceOnUse" width="10" height="10">${rect(0,0,2,10,'#050f13',opacity(.45))}${rect(2,0,1.3,10,'#d7e5df',opacity(.25))}</pattern>
+ <pattern id="slats" patternUnits="userSpaceOnUse" width="10" height="13">${rect(0,0,10,13,G('blade'))}${rect(0,12,10,1,'#371000',opacity(.55))}</pattern>
+ <pattern id="warning" patternUnits="userSpaceOnUse" width="32" height="20">${rect(0,0,32,20,'#ffc251')}${path('M0 0H16L32 20H16Z','#1b2020')}</pattern>`;
+function sky(){
+ let s=rect(-10,-230,1620,530,G('sky'));
+ s+=group(rect(-10,-230,1620,530,G('blueHour'))+rep(80,()=>dot(rand()*1600,rand()*380-230,rand()*1.35,'#fff',opacity(rand()*.7))),'class="nightOnly"');
+ s+=group(path('M-25 37L401 131L-25 42Z','#fafcf4','none',1,opacity(.47))+path('M1124 145L1618 69L1618 77Z','#f3f6ed','none',1,opacity(.28))+
+ rep(6,i=>move(path('M-11 -3Q-2 -3 0 1Q4 -6 11 -6Q5 -4 0 3Q-4 -1 -11 -3Z','#283939'),510+48*i+rand()*12,106+rand()*40,.43+rand()*.45)),'class="dayOnly"');
+ // Roof silhouette, ventilators, pipework and balustrade.
+ s+=rect(-10,160,1630,70,'#596467')+rect(47,147,320,20,'#5d6e70')+rect(62,142,307,6,'#76878a');
+ s+=rep(3,i=>move(rect(0,22,44,12,'#586365')+rect(7,4,30,18,G('steel'))+rect(4,4,36,13,G('blackSteel'))+rep(4,j=>rect(5,5+j*3,34,1,'#92a19e'))+path('M0 5 7 0H37L44 5Z','#606d6e'),153+i*73,115));
+ s+=rect(415,135,80,30,'#556667')+rep(4,i=>rect(419,138+4*i,72,1.7,'#253639'))+
+ path('M82 160V131H119V160M82 145H119M495 160H568V134H602V160','none','#4c5758',2);
+ s+=path('M1186 116V78H1280V116M1186 96H1280M1220 78V116M1253 78V116','none','#394747',2.4);
+ s+=rect(1066,90,103,23,'#637170')+rect(1063,86,109,4,'#89908a')+rep(5,i=>rect(1071,92+i*3.4,94,1.4,'#253738'));
+ s+=rect(1317,96,39,23,G('steel'))+rect(1313,91,47,5,'#566664')+rect(1467,132,165,32,'#637172');
+ return s;
+}
+function elevation(){
+ let s=sky();
+ // Continuous concrete panels and shadow joint lines.
+ s+=rect(-10,164,1620,438,G('cement'))+rect(-10,156,1620,9,'#66716e')+rect(-10,156,1620,2,'#d3d5ca');
+ for(let i=0;i<5;i++){
+  const x=i*157-8;
+  s+=rect(x,165,1.5,435,'#55483b',opacity(.3))+rect(x+1.6,165,1.3,435,'#fff',opacity(.47));
+  s+=rect(x,166,156,432,i%2?'#a8977f':'#faf2df',opacity(.068));
+  for(let j=0;j<4;j++)for(let dx of [17,139]){
+   const y=188+j*125;s+=dot(x+dx+.5,y+.9,2.4,'#fff',opacity(.44))+dot(x+dx,y,2.3,'#635e53',opacity(.4))+dot(x+dx,y,1.1,'#454139',opacity(.44));
+  }
+ }
+ s+=rect(-10,165,690,18,G('ledge'),opacity(.42))+rect(-10,574,656,25,'#86877f')+rect(-10,573,650,2,'#f3eee1');
+ s+=path('M584 165H671V600H609V197Z','#151812','none',1,opacity(.23));
+ // Right-hand clerestory and entry wall.
+ s+=rect(1446,164,170,435,G('cladding'))+rect(1450,164,165,434,G('ribs'));
+ s+=rect(1491,192,132,196,G('glass'))+rect(1491,192,132,196,G('glassNight'),'class="nightOnly"');
+ s+=path('M1491 338L1526 338V311H1538V302H1577V291H1620V392H1491Z','#203433','none',1,opacity(.6))+
+ path('M1492 194H1554L1510 387H1492ZM1576 194H1590L1541 387H1526Z','#f6f7ec','none',1,opacity(.11))+
+ rect(1491,192,128,196,'none','stroke="#222d30" stroke-width="8"')+rect(1548,192,6,196,'#243031')+rect(1491,287,125,6,'#202a2b');
+ s+=rect(1507,432,111,168,'#131d1f')+rect(1512,438,87,162,'#566160')+rect(1522,449,67,65,'#203235')+rect(1527,454,57,55,G('glass'))+rect(1521,527,5,25,G('steel'))+rect(1519,586,76,12,'#343c3e');
+ s+=rect(1496,424,116,8,'#525e5c')+path('M1496 432H1610V454H1510Z','#101415','none',1,opacity(.44));
+ // Raised ribbed metal facade over the primary bay.
+ s+=rect(628,110,844,490,G('cladding'))+rect(628,110,844,490,G('ribs'))+
+ rect(624,103,852,9,'#334043')+rect(624,103,852,2.8,'#a8b0ad')+rect(628,112,844,6,G('ledge'));
+ for(let x of [628,1465])s+=rect(x,111,7,489,G('steel'))+rect(x+2,112,5,487,'#101d20',opacity(.52));
+ s+=rect(688,177,724,423,'#151c1e')+rect(695,184,710,416,'#384345')+
+ rect(686,177,5,420,'#a3aba6')+rect(1409,178,4,420,'#65706c');
+ for(let x of [652,1431])s+=rect(x,551,18,49,'#626561')+rect(x,552,18,1,'#a6a6a2');
+ s+=rect(-10,600,1620,400,G('apron'));
+ // Concrete saw cuts and painted loading guides.
+ s+=rect(-10,598,1620,6,'#121b1c',opacity(.34))+rect(-10,600,1620,40,G('ledge'),opacity(.26));
+ for(let x=-80;x<1620;x+=180)s+=L(x,600,x+(x-1050)*1.17,960,'#414943',1.5,opacity(.29));
+ for(let y of [626,702,845])s+=rect(-10,y,1620,1.4,'#393c37',opacity(.36))+rect(-10,y+1.5,1620,1,'#eff0e6',opacity(.55));
+ for(let side of [-1,1]){
+  const x=1050+side*317;
+  s+=path(`M${x} 603h${side*11}l${side*360} 350h${side*-31}Z`,'#e4ac39','none',1,opacity(.92));
+ }
+ s+=rep(24,i=>path(`M${42*i-300} 745l115 -52h20l-106 52Z`,'#fffbe8','none',1,opacity(.57)));
+ s+=path('M-10 836L655 760H1600V990H-10Z','#353729','none',1,opacity(.09));
+ s+=rect(-5,164,1620,725,G('grain'),opacity(.53));
+ s+=group(path('M-10 156H628V103H1472V156H1610V601H-10Z','#0d2134','none',1,opacity(.64))+rect(-10,600,1620,380,G('twilight'),opacity(.91))+
+ rect(-10,165,638,432,'#172026',opacity(.45))+rect(1527,454,57,55,'#eed298')+rect(1492,195,53,88,'#f4d398',opacity(.72))+
+ path('M1527 600h57l60 225h-84Z',G('wash')),'class="nightOnly"');
+ return s;
+}
+function bollard(x,y,k){
+ const s=path('M-12 0L-147 47H-125L14 0Z','#142128','none',1,opacity(.34))+
+ rect(-15,-4,30,6,'#242925')+rect(-12,-7,24,5,G('blackSteel'))+rect(-9,-85,18,79,G('safety'),'rx="4"')+
+ rect(-9,-71,18,11,G('blackSteel'))+rect(-9,-46,18,11,G('blackSteel'))+
+ rep(3,i=>rect(-9,-6-i*2.7,18,1,'#70400d'))+rect(-8,-86,16,5,'#e69b25','rx="2.5"')+
+ rect(-7,-84,14,1,'#ffdea2');
+ return move(s,x,y,k);
+}
+function facade(){
+ let s=rect(700,190,700,34,G('ledge'),opacity(.4))+rect(688,599,725,4,'#2d3431');
+ // Folded metal hood, fixtures and lamps.
+ s+=rect(678,169,744,13,G('steel'))+rect(678,171,744,10,'#354042')+rect(675,166,750,5,'#90968e')+rect(675,166,750,1,'#dce0d4');
+ for(const x of [741,1050,1359]){
+  s+=move(path('M-18 10H16L9 16H-27Z','#0d1315')+rect(-7,1,14,12,'#181e22')+rect(-21,-1,42,10,'#55615f')+rect(-19,6,38,5,'#d3d7c8')+
+  group(path('M-17 8H17L76 125H-76Z',G('wash'))+dot(0,9,65,G('beam'))+dot(0,9,22,G('lit'))+rect(-19,6,38,5,'#fffde0'),'class="nightOnly"'),x,133);
+ }
+ for(let x of [659,1440]){
+  const u=x===659?1:-1;
+  s+=rect(x-9,411,18,45,'#101c1d')+dot(x,422,5,'#f16942','class="red"')+dot(x,444,4,'#346957','class="green"')+
+  rect(x-9,477,18,20,'#c4c6bc')+rect(x-7,479,14,16,'#444e50')+dot(x,486,4,'#da9f37')+
+  path(`M${x} 456v20M${x} 498v34h${u*10}v26`,'none','#151c21',3);
+ }
+ s+=group(rep(2,i=>move(path('M-22 0H22L121 424H-121Z',G('wash'),"none",1,opacity(.3)),i?1440:659,171)),'class="nightOnly"');
+ s+=path('M700 603H1400L1590 840H510Z',G('wash'),'none',1,'class="spill"');
+ s+=bollard(679,612,.96)+bollard(1421,612,.96)+bollard(612,654,1.08)+bollard(1488,654,1.08);
+ s+=rect(-5,0,1610,890,G('grain'),opacity(.16));
+ return s;
+}
+$('outside').innerHTML=elevation();
+$('front').innerHTML=facade();
+
+const projects=[
+ {sector:'Logistics',title:['Distribution','hall'],color:'#e84a15',shade:'#b1330e',ink:'#ff6727',
+ intro:'Lift the loading door to follow a pallet from the storage racks to dispatch.',
+ detail:'The racks leave a clear route down the centre. Packed orders wait beside the loading door.'},
+ {sector:'Industry',title:['Assembly','plant'],color:'#1555af',shade:'#133367',ink:'#397bd2',
+ intro:'Open the plant to see where heavy components move between workstations.',
+ detail:'A travelling crane spans the work floor. The aisle below connects the machining stations.'},
+ {sector:'Retail',title:['Trade','showroom'],color:'#197460',shade:'#124136',ink:'#269a80',
+ intro:'Step inside the showroom to see how a visitor moves between displays.',
+ detail:'Low display plinths keep the entrance open. Pendant lights pick out each collection.'}
+];
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const choices=[...document.querySelectorAll('.choice')];
+let index=0,open=0,target=0,raf=0,drag=null,queued=null;
+const number=n=>'0'+(n+1);
+const doors=projects.map((p,i)=>{
+ $('art').insertAdjacentHTML('beforeend',grad('paint'+i,[p.shade,p.color,p.ink,p.color,p.shade],'1','.2'));
+ return rect(0,-6,700,416,G('paint'+i))+
+ `<text x="344" y="307" fill="#fff3d9" font-family="Arial, Helvetica, sans-serif" font-size="310" font-weight="700" letter-spacing="-12" text-anchor="middle">${number(i)}</text>`+
+ rect(0,0,700,401,G('slats'))+rect(0,0,700,401,G('grain'),opacity(.34))+
+ rect(0,395,700,15,'#2a3030')+rect(0,394,700,3,'#c6c7b7')+rect(0,407,700,3,'#101516')+
+ rect(302,378,96,18,'#292824','rx="3"')+rect(310,381,80,5,'#afac9d','rx="1"')+rect(314,386,72,5,'#090e11')+
+ group(rect(0,0,700,410,'#051c32',opacity(.45))+rep(3,j=>move(path('M-25 -22H25L238 410H-238Z',G('wash')),41+309*j,0)),'class="nightOnly"');
+});
+function position(value){
+ open=Math.max(0,Math.min(1,value));
+ $('shutter').setAttribute('transform',`translate(0 ${-open*410})`);
+}
+function report(expanded,announce=false){
+ const p=projects[index];
+ document.body.dataset.open=expanded;
+ $('desc').textContent=expanded?p.detail:p.intro;
+ $('grip').setAttribute('aria-expanded',expanded);
+ $('lift').setAttribute('aria-expanded',expanded);
+ $('lift').querySelector('span').textContent=expanded?'Lower the door':'Lift the door';
+ $('hint').textContent=expanded?'or drag down to close':'or drag the shutter up';
+ const about=`${p.title.join(' ')}. ${expanded?p.detail:p.intro}`;
+ $('pictureTitle').textContent=about;
+ if(announce)$('status').textContent=about;
+}
+function showProject(n){
+ index=n;
+ const p=projects[index];
+ $('kicker').textContent=number(n)+'  /  '+p.sector;
+ $('title').innerHTML=`<span>${p.title[0]}</span> <span>${p.title[1]}<span class="dot">.</span></span>`;
+ $('num').textContent=number(n);
+ document.body.style.setProperty('--accent',p.color);
+ $('shutter').innerHTML=doors[n];
+ $('room').innerHTML=rooms[n];
+ choices.forEach((button,j)=>button.setAttribute('aria-pressed',j===n));
+ report(false);
+}
+function travel(end,done){
+ cancelAnimationFrame(raf);
+ target=end;
+ const from=open, duration=reduced.matches?0:Math.abs(from-end)*(end?940:725);
+ const start=performance.now();
+ function frame(time){
+  const t=duration?Math.max(0,Math.min((time-start)/duration,1)):1;
+  position(from+(end-from)*(.5-.5*Math.cos(t*Math.PI)));
+  if(t<1){raf=requestAnimationFrame(frame);return}
+  raf=0;
+  if(done)done();else report(end===1,true);
+ }
+ frame(start);
+}
+function toggle(){queued=null;travel(target>=.5?0:1)}
+function choose(n){
+ if(drag)return;
+ if(n===index){queued=null;travel(1);return}
+ queued=n;
+ travel(0,()=>{showProject(queued);queued=null;travel(1)});
+}
+$('lift').addEventListener('click',toggle);
+choices.forEach((b,n)=>b.addEventListener('click',()=>choose(n)));
+$('light').addEventListener('click',()=>{
+ const night=document.body.dataset.night!=='true';
+ document.body.dataset.night=night;
+ $('light').setAttribute('aria-pressed',night);
+ $('light').querySelector('span').textContent=night?'Day view':'Night view';
+});
+const grip=$('grip');
+grip.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||drag)return;
+ e.preventDefault();
+ cancelAnimationFrame(raf);raf=0;queued=null;
+ grip.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,y:e.clientY,start:open,h:grip.getBoundingClientRect().height,delta:0};
+});
+grip.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ drag.delta=drag.y-e.clientY;
+ if(Math.abs(drag.delta)>3)position(drag.start+drag.delta/drag.h);
+});
+function endDrag(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const d=drag;drag=null;
+ if(e.type==='pointerup'&&Math.abs(d.delta)<6){toggle();return}
+ travel(Math.abs(d.delta)>d.h*.15?Number(d.delta>0):Number(open>=.5));
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])grip.addEventListener(type,endDrag);
+grip.addEventListener('click',e=>{if(e.detail===0)toggle()});
+for(const button of [grip,$('lift')])button.addEventListener('keydown',e=>{
+ if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();queued=null;travel(Number(e.key==='ArrowUp'))}
+});
+
+// A one-point projection is shared by the roof, racks, lanes and furniture.
+const point=(x,y,z)=>[+(350+(x-350)/z).toFixed(2),+(272+(y-272)/z).toFixed(2)];
+const poly=(points,c,edge='none',weight=1,a='')=>path('M'+points.map(pt=>pt.join(' ')).join('L')+'Z',c,edge,weight,a);
+const way=(x,y,n,f,c,w=1,a='')=>L(...point(x,y,n),...point(x,y,f),c,w,a);
+const slab=(x,w,n,f,c,a='')=>poly([point(x,410,n),point(x+w,410,n),point(x+w,410,f),point(x,410,f)],c,'none',1,a);
+function box(x,y,w,h,n,f,face,side,top,edge='none'){
+ const a=point(x,y,n),b=point(x+w,y,n),d=point(x,y+h,n),c=point(x+w,y+h,n);
+ const A=point(x,y,f),B=point(x+w,y,f),D=point(x,y+h,f),C=point(x+w,y+h,f);
+ let r='';
+ if(x+w<350)r+=poly([b,B,C,c],side,edge,.45);
+ if(x>350)r+=poly([a,A,D,d],side,edge,.45);
+ if(y>272)r+=poly([a,b,B,A],top,edge,.45);
+ if(y+h<272)r+=poly([d,c,C,D],side,edge,.45);
+ return r+poly([a,b,c,d],face,edge,.45);
+}
+function shell(style){
+ const warm=style===2,bg=warm?'#ede2c9':'#84908e';
+ let s=rect(0,0,700,410,G('span'))+
+ path('M0 410 296 294H404L700 410Z',G('floor'))+
+ path('M0 0 295 235V294L0 410Z',warm?'#c9b49c':'#565f5c')+
+ path('M700 0 405 235V294L700 410Z',warm?'#e1d7bc':'#939c97');
+ for(let i=0;i<20;i++)s+=way(35*i,0,1,6,'#acb8af',i%3?1:3,opacity(.38));
+ for(let x=0;x<=700;x+=100)s+=way(x,410,1,6,'#5d655f',.75,opacity(.52));
+ for(let x of [3,690]){
+  for(let j=0;j<12;j++){
+   const n=1+j*.41,f=n+.38;
+   s+=poly([point(x,70,n),point(x,70,f),point(x,153,f),point(x,153,n)],'#fffae9');
+   for(let y of [100,129])s+=way(x,y,n,f,'#58635e',1.8/n);
+  }
+  s+=way(x,67,1,6,'#212b2c',5)+way(x,156,1,6,'#293332',3);
+ }
+ s+=rect(293,226,114,70,bg)+rect(311,248,78,46,'#dedfce')+rect(321,255,58,39,'#fffbee')+
+ rect(350,255,1,39,'#a2b3ad')+rect(321,269,58,1,'#b4b8aa')+dot(350,270,120,G('white'));
+ for(let j=11;j>=0;j--){
+  const z=1.025+j*.415,k=1/z,base=point(0,0,z);
+  let frame=path('M8 410V13H692V410','none','#233232',12)+path('M12 410V19H688V410','none','#b8c2bc',3)+
+  path('M6 22H694M6 55H694','none','#202c2b',6)+path('M7 20H693M7 53H693','none','#abb9b3',1.5)+
+  rep(12,i=>path(`M${8+i*57} 53l28.5 -31 28.5 31`,'none','#293635',3))+
+  path('M10 144 88 54M690 144 612 54','none','#2f3b39',8)+
+  rect(0,398,700,1,'#8e9994',opacity(.1));
+  for(let x of [143,350,557]){
+   frame+=L(x,20,x,55,'#1b2728',2)+rect(x-25,54,50,5,'#161f21')+rect(x-24,59,48,3,'#ffffe8')+dot(x,59,37,G('white'));
+  }
+  s+=move(frame,...base,k)+L(...point(0,410,z),...point(700,410,z),'#6b7570',.85,opacity(.5));
+ }
+ s+=way(140,67,1,5.7,'#131d1e',5)+way(560,67,1,5.7,'#101c1c',5);
+ for(let x of [200,498])s+=way(x,15,1,5.7,'#e1e7df',5)+way(x,15,1,5.7,'#ffffdf',2.5);
+ s+=path('M82 84L297 213L544 373L310 381Z',G('sunbeam'),'none',1,opacity(.38));
+ if(!warm)for(let x of [192,502])s+=slab(x,6,1,5.7,'#e9ad30')+slab(x+6,1.3,1,5.7,'#fff4be');
+ return s;
+}
+function rack(x){
+ let s='';
+ const w=143,left=x<350,side=left?x+w:x;
+ s+=slab(x-15,176,1.18,5,'#35403d',opacity(.44));
+ for(let j=7;j>=0;j--){
+  const z=1.19+j*.45,f=z+.448;
+  for(let floor=0;floor<4;floor++){
+   const bottom=394-floor*72;
+   s+=box(x,bottom,w,7,z,f,'#ea772a','#bd4e19','#ffad54','#672b1c');
+   for(let i=0;i<2;i++){
+    const u=x+8+i*66,h=36+rand()*22,top=bottom-h-2;
+    const c=['#d49560','#efc185','#c48758','#bc7644','#cc9360'][Math.floor(rand()*5)];
+    s+=box(u,top,60,h,z+.018,f-.036,c,left?'#85512f':'#a86741','#f2d198','#624338')+
+       box(u+26,top,7,h,z+.017,z+.018,'#d7ad73','#7f532c','#ae6d3c')+
+       box(u+5,top+7,15,10,z+.017,z+.018,'#eee8d0','#f6e8c1','#eee3c5')+
+       L(...point(u+6,top+13,z+.016),...point(u+17,top+13,z+.016),'#4d4a3e',1/z);
+   }
+   s+=way(side,bottom+1,z,f,'#fd8c33',6/z)+way(side,bottom+5,z,f,'#62281b',1.6/z);
+  }
+  for(let i of [x,x+w-6]){
+   s+=box(i,93,7,317,z,z+.016,'#2c495a','#1a2e3a','#506c71','#182728');
+   s+=L(...point(i+2,97,z),...point(i+2,409,z),'#8faaa9',1.3/z);
+  }
+  if(j%2===0)s+=L(...point(side,182,z),...point(side,108,f),'#26465a',2/z);
+ }
+ return s;
+}
+function fork(){
+ // Side elevation of a compact counterbalance truck, with pallet and mast.
+ let s=path('M-16 0Q41 -16 184 -6L194 3Q121 11 -16 5Z','#25322e','none',1,opacity(.45))+
+ path('M-1 -25Q-1 -38 16 -42H71L84 -29H99V-10H7Z',G('crane'),'#693503',1.5)+
+ path('M13 -43V-82H68L80 -29M39 -43V-82','none','#172424',4)+rect(9,-86,65,6,'#151f1f')+
+ rect(15,-79,21,30,'#769997',opacity(.64))+path('M31 -62L35 -44H51','none','#223033',6)+
+ path('M66 -42L60 -57M54 -54L65 -59','none','#152223',3)+
+ rect(88,-113,6,104,'#263033')+rect(100,-112,5,104,'#1c2829')+rect(94,-109,2,100,'#b0bcb5')+
+ path('M106 -63V-17H172','none','#222c2c',4)+rect(109,-22,58,5,'#be894e')+
+ rect(112,-62,52,40,'#d9a367')+rect(134,-62,7,40,'#f1cb8c')+rect(117,-53,11,7,'#f8f2de')+
+ rect(12,-36,23,4,'#71461b')+rect(2,-32,7,6,'#ffded1')+
+ rect(14,-91,6,5,'#ffd168')+dot(17,-90,9,G('beam'));
+ for(let x of [19,75])s+=dot(x,-12,13,'#172020')+dot(x,-12,8,'#515950')+dot(x,-12,5,'#d9d4c3')+dot(x,-12,2,'#303a3b');
+ return s;
+}
+function logistics(){
+ let s=shell(0)+rack(3)+rack(554);
+ for(let j=0;j<4;j++){
+  const z=1.45+j*.54;
+  s+=slab(332,36,z,z+.03,'#ffefbc');
+ }
+ s+=path('M666 110L479 213L304 359L465 343Z',G('sunbeam'),'none',1,opacity(.53));
+ s+=group(move(fork(),235,386,1.03),'id="truck"');
+ return s;
+}
+function assembly(){
+ let s=shell(1);
+ for(let j=6;j>=0;j--){
+  const z=1.16+j*.52;
+  for(let x of [13,513]){
+   s+=slab(x-4,188,z,z+.46,'#11252b',opacity(.36));
+   s+=box(x,245,172,155,z,z+.38,'#d4d8cb','#737f7c','#e5ece4','#43514e');
+   s+=box(x+7,258,84,78,z-.01,z,'#1b393e','#2a4041','#52625f')+
+   box(x+12,263,73,65,z-.02,z,'#40656d','#203f43','#82938d')+
+   box(x+50,263,3,65,z-.03,z,'#b4c1b9','#aaa','#aaa')+
+   box(x+98,258,67,109,z-.02,z,'#47636e','#314851','#233f47');
+   s+=box(x+109,270,42,25,z-.021,z,'#1c292a','#223331','#223331')+
+   box(x+113,274,34,17,z-.022,z,'#b4e1d0','#fff','#fff')+
+   box(x,379,172,25,z-.01,z+.37,'#263841','#233237','#111');
+   for(let r=0;r<4;r++)s+=L(...point(x+110,314+r*7,z-.021),...point(x+151,314+r*7,z-.021),'#1a2d32',2/z);
+   s+=dot(...point(x+120,354,z-.026),4/z,'#ffc251')+dot(...point(x+141,354,z-.026),4/z,'#ff5a37');
+   s+=box(x+132,218,5,27,z,z+.05,'#344042','#293338','#1b2b2e')+dot(...point(x+134,216,z),5/z,'#87d8a2');
+  }
+ }
+ for(let z of [2.83,1.25]){
+  s+=box(3,101,694,50,z,z+.18,G('crane'),'#915618','#efc965','#6f401c')+
+  box(3,140,694,9,z-.01,z,'#734117','#1c2526','#f39e25')+
+  box(264,97,145,55,z-.03,z+.12,'#233a42','#152833','#2a434e')+
+  box(278,106,117,36,z-.04,z-.01,G('warning'),'#3c3b28','#283434')+
+  L(...point(320,149,z),...point(331,226,z),'#202b2a',3/z)+
+  L(...point(355,149,z),...point(344,226,z),'#202b2a',3/z)+
+  move(rect(-12,0,24,18,G('crane'),'rx="3"')+path('M0 18V25C0 33 12 38 6 46C-2 56 -16 48 -12 37','none','#192725',5),...point(338,224,z),1/z);
+ }
+ for(let x of [204,500])for(let i=0;i<4;i++){
+  const z=1.19+.23*i;
+  s+=L(...point(x,410,z),...point(x,357,z),'#e29c12',5/z);
+  if(i<3)s+=way(x,358,z,z+.23,'#fdbc37',5/z)+way(x,384,z,z+.23,'#f6a31c',3/z);
+ }
+ return s;
+}
+function chair(c){
+ return path('M-34 -21L-37 0M34 -21L37 0M-25 -26L-25 -3M25 -26L25 -3','none','#392a1b',4)+
+ path('M-39 -25Q-42 -71 -31 -78Q-5 -85 31 -78Q43 -75 39 -25Z',c,'#8f5838',1)+
+ path('M-29 -36Q-33 -63 -24 -68Q-2 -74 24 -68Q32 -65 29 -36Z','#ffe4ca','none',1,opacity(.18))+
+ rect(-44,-43,88,26,c,'rx="9"')+rect(-39,-42,78,12,'#fff3df','rx="6" opacity=".21"')+
+ rect(-46,-55,13,35,c,'rx="5"')+rect(33,-55,13,35,c,'rx="5"');
+}
+function showroom(){
+ let s=shell(2)+rect(0,0,700,410,'#ffdab1',opacity(.18));
+ for(let x of [18,469]){
+  s+=box(x,86,213,322,1.83,2.1,'#e8d2b1','#b09373','#d5ba95');
+  for(let k=0;k<19;k++)s+=box(x+3+11*k,86,2,322,1.829,1.83,'#b3916c','#886043','#886043');
+ }
+ s+=rect(297,177,106,142,'#aa4b31','rx="52"')+rect(312,192,76,125,'#ede5ce','rx="38"');
+ for(let i of [1,0]){
+  const x=i?463:15,k=i?.94:1.04;
+  s+=slab(x-15,218,1.06,1.86,'#67533d',opacity(.28))+
+  box(x,384,215,26,1.08,1.72,'#b69c7b','#87735d','#f7edd1')+
+  move(chair(i?'#305b50':G('seat')),...point(x+57,384,1.21),k)+
+  move(chair(i?'#547565':G('seat')),...point(x+159,384,1.27),k*.86);
+ }
+ s+=move(chair('#924b2e'),349,309,.47);
+ for(let [x,y,size] of [ [121,161,39],[214,183,25],[350,131,54],[509,188,28],[576,156,41]]){
+  s+=L(x,0,x,y,'#2c2d26',1.5)+move(dot(0,15,63,G('lit'))+path('M-40 9Q-36 -16 -8 -21V-28H8V-21Q36 -16 40 9Z','#82492a')+
+  path('M-40 9Q0 21 40 9Q0 -1 -40 9Z','#fff2c7')+dot(0,11,7,'#fffdef'),x,y,size/40);
+ }
+ return s;
+}
+const finish=rect(0,0,700,410,G('grain'),opacity(.32))+rect(0,0,700,27,G('ledge'),opacity(.55));
+const rooms=[logistics(),assembly(),showroom()].map(scene=>scene+finish);
+showProject(0);
+</script>
+</body>
+</html>
