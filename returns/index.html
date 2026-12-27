@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Returns Desk</title>
+<meta name="description" content="What are you bringing back from 2026? Doris at till 4 will look at it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="The Returns Desk">
+<meta property="og:description" content="What are you bringing back from 2026? Doris at till 4 will look at it.">
+<meta property="og:image" content="https://dryrunstudio.github.io/returns/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dryrunstudio.github.io/returns/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1a12">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body data-state="idle">
+<h1 class="sr">The Returns Desk</h1>
+<main id="shop">
+  <div class="scene" id="scene">
+    <div class="wall"></div>
+    <div class="doris" id="doris" data-mood="idle" role="img" aria-label="Doris, the cashier at till 4, leaning on the counter">
+      <img src="img/doris_idle.webp" alt="" data-m="idle"><img src="img/doris_no.webp" alt="" data-m="no"><img src="img/doris_kind.webp" alt="" data-m="kind"><img src="img/doris_look.webp" alt="" data-m="look"><img src="img/doris_blink.webp" alt="" data-m="blink"><img src="img/mouth_idle.webp" alt="" data-t="idle"><img src="img/mouth_look.webp" alt="" data-t="look"><img src="img/mouth_no.webp" alt="" data-t="no">
+    </div>
+    <img class="sign" id="sign" src="img/sign.webp" alt="A sign: accepted today: 0">
+    <div class="eye" id="eye"></div>
+    <div class="counter" id="counter">
+      <div class="belt" id="belt"></div>
+      <div class="laser" id="laser"></div>
+      <p class="say" id="say" aria-hidden="true"></p>
+      <div class="slot" id="slot"><div class="paper" id="paper"><canvas id="dots" aria-hidden="true"></canvas></div><div class="roll" id="roll"></div></div>
+      <img class="chair" id="chair" src="img/chair.webp" alt="">
+      <form id="form" autocomplete="off" novalidate>
+        <div class="tag" id="tag">
+          <label for="thing">What are you bringing back from 2026?</label>
+          <input id="thing" name="thing" type="text" maxlength="40" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gym card, used once">
+        </div>
+        <button class="key red" id="go" type="submit">Give it back</button>
+      </form>
+      <div class="tag parcel" id="parcel" aria-hidden="true" hidden><span id="written"></span><div class="pad"><canvas id="ink"></canvas></div></div>
+      <img class="stamper" id="stamper" src="img/stamp.webp" alt="">
+      <div class="after" id="after" hidden>
+        <button class="key yellow" id="share" type="button">Share</button>
+        <button class="key cream" id="save" type="button">Save picture</button>
+        <button class="key red" id="again" type="button">Bring back something else</button>
+      </div>
+      <p class="foot"><a href="/">Made by Dry Run Studio with AI</a></p>
+    </div>
+  </div>
+  <button class="speaker" id="speaker" type="button" aria-pressed="false" aria-label="Sound">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h3.7l4.9 4V5.2l-4.9 4z"/><path class="on" d="M15.4 8.7c1.7 1.8 1.7 4.8 0 6.6M18.2 6.2c3 3.2 3 8.4 0 11.6"/><path class="off" d="M15.6 9.4l5 5.2M20.6 9.4l-5 5.2"/></svg>
+  </button>
+</main>
+<section class="keep" id="keep" role="dialog" aria-modal="true" aria-labelledby="keeplabel" hidden>
+  <p id="keeplabel">Hold the picture to save it</p>
+  <img id="kept" alt="Your receipt from the Returns Desk">
+  <button class="key cream" id="keepback" type="button">Close</button>
+</section>
+<section class="care" id="care" hidden tabindex="-1" aria-live="polite">
+  <p id="caretext"></p>
+  <button id="careback" type="button">Close</button>
+</section>
+<p class="sr" id="live" aria-live="polite"></p>
+<noscript><p class="nojs">The till needs JavaScript to work.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
