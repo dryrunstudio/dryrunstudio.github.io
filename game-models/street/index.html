@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Street lamp, bench, crate</title>
+<meta name="description" content="Three props for a game street. Open the crate, switch the lamp on at night, turn them around.">
+<meta name="theme-color" content="#c9cdce">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Street lamp, bench, crate">
+<meta property="og:description" content="Three props for a game street. Open the crate, switch the lamp on at night, turn them around.">
+<meta property="og:image" content="https://dryrunstudio.github.io/game-models/street/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open sci-fi crate with an orange light inside, on a paved street">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/barlow-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="crate.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="view street" data-page="street">
+<canvas id="c" tabindex="0" role="img" aria-label="One of three street props. Drag or use the arrow keys to turn it, pinch, scroll or press plus and minus to zoom."></canvas>
+<noscript><img class="still" src="og.jpg" alt="An open sci-fi crate with an orange light inside, on a paved street"></noscript>
+<header>
+<h1>Street lamp, bench, crate</h1>
+<p>Made in Blender as a sample, and this page isn’t listed anywhere.</p>
+</header>
+<footer>
+<div class="bar">
+<div class="set" role="group" aria-label="Model"><button type="button" data-p="crate" aria-pressed="true">Crate</button><button type="button" data-p="bench" aria-pressed="false">Bench</button><button type="button" data-p="lamp" aria-pressed="false">Lamp</button></div>
+<div class="set" role="group" aria-label="View"><button type="button" data-o="open">Open it</button><button type="button" data-d="night" aria-pressed="false">Night</button><button type="button" data-m="wire" aria-pressed="false">Wireframe</button></div>
+</div>
+<p class="num" id="n" aria-live="polite">&nbsp;</p>
+<div class="fine"><nav aria-label="Other sets"><a href="../sword/">Sword</a><a href="../pets/">Red panda</a></nav><p>Dry Run Studio. We work with AI agents and Blender.</p></div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>
