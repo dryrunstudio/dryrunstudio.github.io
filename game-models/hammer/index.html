@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Curfew</title>
+<meta name="description" content="A war hammer made from a cracked church bell. Turn it, ring it, open the Painter layers.">
+<meta name="theme-color" content="#e3b04b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Curfew">
+<meta property="og:description" content="A war hammer made from a cracked church bell. Turn it, ring it, open the Painter layers.">
+<meta property="og:image" content="https://dryrunstudio.github.io/game-models/hammer/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A war hammer whose head is a cracked bronze bell held by iron staples">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/grenzegotisch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="curfew.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="view hammer" data-page="hammer">
+<canvas id="c" tabindex="0" role="img" aria-label="A war hammer with a bronze bell for a head. Drag or use the arrow keys to turn it, pinch, scroll or press plus and minus to zoom."></canvas>
+<noscript><img class="still" src="og.jpg" alt="A war hammer whose head is a cracked bronze bell held by iron staples"></noscript>
+<header>
+<h1>Curfew</h1>
+<p>A war hammer made from a cracked church bell. A sample, modelled in Blender and textured in Substance Painter.</p>
+</header>
+<section class="sheet" id="painter" hidden><button type="button" class="x">Close</button><img src="painter.webp" width="1920" height="1078" loading="lazy" alt="The hammer in Substance Painter with its layer list open"><h2>All 31 layers, in six groups</h2><div class="cols"><img src="l1.webp" width="572" height="764" loading="lazy" alt="Layers: dust and contact shade, rope, shaft"><img src="l2.webp" width="572" height="704" loading="lazy" alt="Layers: shaft, iron, crack"><img src="l3.webp" width="572" height="705" loading="lazy" alt="Layers: crack and bell"></div></section>
+<section class="sheet" id="maps" hidden><button type="button" class="x">Close</button><h2>The Roblox set: four maps, 1024 × 1024 each</h2><div class="four"><figure><img src="map_color.webp" width="800" height="800" loading="lazy" alt="Colour map"><figcaption>ColorMap</figcaption></figure><figure><img src="map_normal.webp" width="800" height="800" loading="lazy" alt="Normal map"><figcaption>NormalMap</figcaption></figure><figure><img src="map_metal.webp" width="800" height="800" loading="lazy" alt="Metalness map"><figcaption>MetalnessMap</figcaption></figure><figure><img src="map_rough.webp" width="800" height="800" loading="lazy" alt="Roughness map"><figcaption>RoughnessMap</figcaption></figure></div></section>
+<footer>
+<div class="bar">
+<div class="set" role="group" aria-label="Look at"><button type="button" data-s="whole" aria-pressed="true">Whole</button><button type="button" data-s="crack" aria-pressed="false">Crack</button><button type="button" data-s="letters" aria-pressed="false">Letters</button><button type="button" data-s="grip" aria-pressed="false">Grip</button></div>
+<div class="set" role="group" aria-label="Show"><button type="button" data-r="ring">Ring it</button><button type="button" data-m="wire" aria-pressed="false">Wireframe</button><button type="button" data-k="maps" aria-pressed="false">Maps</button><button type="button" data-k="painter" aria-pressed="false">Painter</button></div>
+</div>
+<p class="num" id="n" aria-live="polite">&nbsp;</p>
+<div class="fine"><nav aria-label="Other sets"><a href="../sword/">Sword</a><a href="../street/">Street lamp, bench, crate</a><a href="../pets/">Red panda</a></nav><p>Dry Run Studio. We work with AI agents and Blender.</p></div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>
