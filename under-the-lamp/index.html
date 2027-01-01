@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>South Shore under black light, a ten-second sample</title>
+<meta property="og:title" content="South Shore under black light">
+<meta property="og:description" content="A ten-second sample.">
+<meta property="og:image" content="https://dryrunstudio.github.io/under-the-lamp/still.jpg">
+<style>
+@font-face{font-family:Shrikhand;src:url(shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;src:url(rubik.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--sky:#e3edf0;--violet:#2b1259;--soft:#55427c;--sand:#d9bfa3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--violet);font:400 19px/1.55 Rubik,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) clamp(16px,3vw,40px) 72px}
+.screen{position:relative;aspect-ratio:16/9;background:#0b0420;border-radius:4px;overflow:hidden}
+.screen video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#day{opacity:0;pointer-events:none}
+.day #day{opacity:1}
+.under{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:16px 0 clamp(36px,6vw,72px)}
+button{font:600 18px/1 Rubik,system-ui,sans-serif;color:var(--sky);background:var(--violet);border:0;border-radius:4px;padding:15px 20px;cursor:pointer;min-width:17.5em;text-align:center}
+button:hover{background:#40207d}
+button:focus-visible,a:focus-visible{outline:3px solid #ff3d9a;outline-offset:3px}
+a{color:inherit;text-underline-offset:.18em}
+.text{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:start}
+h1{font:400 clamp(42px,6.4vw,84px)/1 Shrikhand,Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:36em}
+.credit{color:var(--soft);font-size:16px;margin:clamp(40px,6vw,72px) 0 0}
+@media(max-width:760px){.text{grid-template-columns:minmax(0,1fr)}body{font-size:18px}button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<div class="screen" id="screen">
+<video id="lamp" src="under-the-lamp.mp4" poster="still.jpg" autoplay muted loop playsinline></video>
+<video id="day" src="as-shot.mp4" muted loop playsinline preload="auto"></video>
+</div>
+<div class="under">
+<button id="swap" type="button" aria-pressed="false">Show the same shots untouched</button>
+<a href="under-the-lamp.mp4">Open the clip full size</a>
+</div>
+<div class="text">
+<h1><span style="white-space:nowrap">South Shore</span><br>under black light</h1>
+<div>
+<p>Somebody else's beach, for now. Send me your video and I'll make ten seconds from your own shots.</p>
+<p>You decide where it stays a normal beach and where the lamp comes on. Your cut stays as it is. I change light, color and movement, and nobody's face gets altered.</p>
+<p>The clip has no sound, because your song goes there.</p>
+<p>If you like your ten seconds, the whole song is $250. You pay by PayPal once you've seen the finished video.</p>
+<p>Dry Run Studio</p>
+</div>
+</div>
+<p class="credit">Original footage: Roman Odintsov, Big Bag Films, Tom Fisk and Taryn Elliott on Pexels.</p>
+</main>
+<script>
+const s=document.getElementById('screen'),l=document.getElementById('lamp'),d=document.getElementById('day'),b=document.getElementById('swap');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();l.controls=true}
+function sync(){if(Math.abs(d.currentTime-l.currentTime)>.06)d.currentTime=Math.min(l.currentTime,(d.duration||10)-.05)}
+b.addEventListener('click',()=>{const on=!s.classList.contains('day');if(on){sync();l.paused?d.pause():d.play().catch(()=>{});s.classList.add('day')}else{s.classList.remove('day');d.pause()}
+b.setAttribute('aria-pressed',on);b.textContent=on?'Turn the black light on':'Show the same shots untouched'});
+l.addEventListener('seeked',()=>{if(s.classList.contains('day'))sync()});
+setInterval(()=>{if(s.classList.contains('day')&&!l.paused&&l.currentTime<9.8)sync()},900);
+</script>
+</body>
+</html>
