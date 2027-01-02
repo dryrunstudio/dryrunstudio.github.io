@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Twelve lanterns, one bad year</title>
+<meta name="description" content="A 39-second film about who 2027 likes, made for CUE by Dry Run Studio.">
+<style>
+@font-face{font-family:"Instrument";src:url(instrument.woff) format("woff");font-weight:400 700;font-display:swap}
+:root{--night:#0c0a22;--plum:#2b1140;--ember:#8a2f22;--sun:#e8801d;--water:#090820;--silk:#fbeed2;--gold:#ffc95c;--soft:#c9bfe0;--ox:#ff6a4d;--film:min(78svh,780px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--water);color:var(--silk);font:400 1.06rem/1.55 "Instrument",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+p{max-width:34rem;text-wrap:pretty}
+h1,h2{font-weight:700;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+video{display:block;background:#0c0a22;border-radius:18px;aspect-ratio:9/16;height:auto}
+.lake{--line:calc(2.2rem + var(--film));background:linear-gradient(#0c0a22 0,#1a0f35 34%,var(--plum) 58%,var(--ember) 86%,var(--sun) 100%) 0 0/100% var(--line) no-repeat,linear-gradient(rgba(232,128,29,.42),rgba(138,47,34,.3) 2.2rem,rgba(43,17,64,.22) 5.5rem,transparent 11rem) 0 var(--line)/100% 11rem no-repeat,var(--water);padding:2.2rem 6vw 7rem}
+.stand{display:grid;grid-template-columns:max-content minmax(0,38rem);gap:5.5vw;align-items:start;max-width:72rem;margin:0 auto}
+.frame{position:relative}
+.stand video{width:calc(var(--film)*9/16);-webkit-box-reflect:below 0 linear-gradient(transparent 72%,rgba(0,0,0,.42))}
+.go{position:absolute;inset:0;margin:auto;width:5.4rem;height:5.4rem;border:0;border-radius:50%;background:var(--gold);padding:0;display:grid;place-items:center;box-shadow:0 0 3.2rem rgba(255,176,60,.75)}
+.go:hover{background:#ffe09a}
+.go svg{width:2.1rem;height:2.1rem;margin-left:.35rem;fill:#2b1140}
+.go[hidden]{display:none}
+.air{min-height:var(--film);display:flex;flex-direction:column;justify-content:center;padding-bottom:.6rem}
+h1{font-size:clamp(2.7rem,5.5vw,5rem);margin-bottom:1.3rem}
+.signs{display:grid;gap:.65rem;margin:1.9rem 0 0;padding:0;list-style:none}
+.signs li{display:grid;grid-template-columns:6.4rem 1fr;gap:1rem;align-items:baseline}
+.stars{color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+.bad{color:var(--ox)}
+.under{margin-top:1.5rem}
+.under button{color:var(--ox);border-color:rgba(255,106,77,.5)}
+.under small{font-size:1rem;color:var(--soft)}
+button{font:600 1.06rem/1.3 "Instrument",system-ui,sans-serif;color:var(--silk);background:none;border:0;border-bottom:2px solid rgba(255,201,92,.5);padding:.12rem 0;margin:0 .85rem .35rem 0;cursor:pointer}
+button:hover{color:var(--gold);border-color:var(--gold)}
+button:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.rest{max-width:72rem;margin:0 auto;padding:4rem 6vw 6rem;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3.5vw;align-items:start}
+.rest h2{font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:1rem}
+.rest figure video{width:min(17rem,26vw)}
+figcaption{width:min(17rem,26vw);margin-top:.9rem;color:var(--soft);font-size:1rem}
+figcaption b{display:block;color:var(--silk);font-weight:600;font-size:1.1rem;margin-bottom:.15rem}
+.rest p+p{margin-top:1rem}
+.soft{color:var(--soft)}
+@media(max-width:860px){
+ :root{--film:calc(86vw*16/9)}
+ .lake{--line:calc(1.2rem + var(--film));background-position:0 0,0 var(--line);padding:1.2rem 7vw 1rem}
+ .stand{grid-template-columns:1fr;gap:0}
+ .stand video{width:86vw}
+ .air{min-height:0;padding-top:7.5rem}
+ .under{margin-top:.65rem}
+ .signs li{grid-template-columns:5.9rem 1fr;gap:.6rem}
+ .rest{grid-template-columns:1fr;padding:3rem 7vw 4rem;gap:2.6rem}
+ .rest figure video,figcaption{width:min(86vw,22rem)}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="lake">
+ <div class="stand">
+  <div class="frame"><video id="film" playsinline preload="metadata" poster="the-circle.jpg" src="the-circle.mp4" width="1080" height="1920" aria-label="The lantern film, 39 seconds, with sound"></video><button class="go" aria-label="Play the film with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg></button></div>
+  <div>
+   <div class="air">
+   <h1>Twelve lanterns, one bad year</h1>
+   <p>A 39-second film for CUE, made before we wrote to you. The stars come from your own 2027 forecast. The circle explains them: the Goat's friends sit a third of the way round, and the Ox stands straight across.</p>
+   <ul class="signs" aria-label="Jump to a sign in the film">
+    <li><span class="stars" aria-label="5 stars">★★★★★</span><span><button data-t="3.5">Goat</button><button data-t="12.3">Cat</button><button data-t="13.25">Pig</button></span></li>
+    <li><span class="stars" aria-label="4 stars">★★★★</span><span><button data-t="17.8">Horse</button></span></li>
+    <li><span class="stars" aria-label="3 stars">★★★</span><span><button data-t="20.75">Rat</button><button data-t="21.24">Tiger</button><button data-t="21.73">Dragon</button><button data-t="22.23">Snake</button><button data-t="22.72">Monkey</button><button data-t="23.22">Rooster</button><button data-t="23.71">Dog</button></span></li>
+   </ul>
+   </div>
+   <ul class="signs under" aria-label="Jump to the Ox in the film">
+    <li><span class="stars bad" aria-label="1 star">★</span><span><button data-t="26.1">Ox</button><small>gets the enemy year</small></span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+<section class="rest">
+ <div>
+  <h2>How we made them</h2>
+  <p>The twelve animals came out of Tripo, an AI model maker. The lake, the light and the camera are built in Blender with code, and an AI agent writes that code. The voice is an AI voice from MiniMax. Music, sounds, words and the cut are code too.</p>
+  <p>If the lantern film fits CUE, it can be your paid test video: $100 by PayPal. You get the full-size file the same day, and one round of changes is included.</p>
+  <p class="soft">Dry Run Studio</p>
+ </div>
+ <figure>
+  <video controls playsinline preload="none" poster="return-2026.jpg" src="return-2026.mp4" width="1080" height="1920" aria-label="I tried to return 2026, 24 seconds, with sound"></video>
+  <figcaption><b>I tried to return 2026</b>Blender, with two AI voices and some sounds from ElevenLabs. Cut and captions by code. 24 seconds.</figcaption>
+ </figure>
+ <figure>
+  <video controls playsinline preload="none" poster="new-face.jpg" src="https://dryrunstudio.github.io/new-face/new_face.mp4" width="1080" height="1920" aria-label="He bought a new face, 23 seconds, with sound"></video>
+  <figcaption><b>He bought a new face</b>Blender, with a Qwen AI voice and six sounds from ElevenLabs. Cut and captions by code. 23 seconds.</figcaption>
+ </figure>
+</section>
+</main>
+<script>
+const all=[...document.querySelectorAll('video')],film=document.getElementById('film'),go=document.querySelector('.go');
+all.forEach(v=>v.addEventListener('play',()=>all.forEach(o=>o!==v&&o.pause())));
+film.addEventListener('play',()=>{go.hidden=true;film.controls=true});
+go.addEventListener('click',()=>film.play());
+document.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',()=>{film.currentTime=+b.dataset.t;film.play();if(innerWidth<861)film.scrollIntoView({block:'start',behavior:'smooth'})}));
+</script>
+</body>
+</html>
