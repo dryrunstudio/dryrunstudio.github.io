@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A check of Vinyl-Fencing.ca, January 2027</title>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(barlow600.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:Lato;src:url(lato400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(lato700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--sky:#d9e6ea;--vinyl:#fff;--shade:#c3ced1;--ink:#1d2b30;--wood:#8b4f2f;--lawn:#2f6a3f;--post:clamp(14px,3vw,30px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 18px/1.6 Lato,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(18px,4vw,40px) 64px}
+h1,h2,h3{font-family:"Barlow Condensed",Lato,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,70px);max-width:17ch}
+h2{font-size:clamp(30px,4vw,44px);margin-top:clamp(56px,8vw,96px)}
+h3{font-size:25px;margin:0 0 4px}
+p{max-width:64ch;margin:16px 0 0}
+.lead{font-size:20px}
+/* the fence: two vinyl posts hold the film the way they hold a panel */
+.fence{display:grid;grid-template-columns:var(--post) 1fr var(--post);margin:clamp(30px,5vw,52px) 0 0;filter:drop-shadow(0 14px 18px rgba(29,43,48,.16))}
+.post{position:relative;background:linear-gradient(90deg,#fff 0 34%,#eef3f4 58%,var(--shade));margin-top:-14px}
+.post::before{content:"";position:absolute;left:-4px;right:-4px;top:-12px;height:14px;background:linear-gradient(90deg,#fff,#dfe6e8 70%,#b9c5c9);clip-path:polygon(0 100%,0 62%,50% 0,100% 62%,100% 100%)}
+.panel{background:var(--vinyl);border-block:clamp(9px,1.4vw,15px) solid #f4f7f8;box-shadow:inset 0 0 0 1px var(--shade)}
+.panel video{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff}
+.lawn{height:10px;background:repeating-linear-gradient(100deg,#3b7a4b 0 3px,#2f6a3f 3px 7px)}
+.note{font-size:16px;color:#3f5056}
+table{border-collapse:collapse;width:100%;margin-top:30px;background:var(--vinyl)}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--shade);vertical-align:top}
+thead th{font-family:"Barlow Condensed",Lato,sans-serif;font-weight:600;font-size:22px}
+tbody th{font-weight:400}
+.was{color:var(--wood);font-weight:700}.now{color:var(--lawn);font-weight:700}
+.fixes{display:grid;gap:26px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:28px}
+.fixes p{margin-top:0}
+.pair{display:grid;gap:22px;grid-template-columns:1fr 1fr;align-items:start;margin-top:30px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--shade);background:#fff}
+figcaption{font-size:16px;margin-top:8px}
+ul{margin:18px 0 0;padding-left:1.15em;max-width:66ch}li{margin:7px 0}
+code{font:400 .88em/1.4 Consolas,ui-monospace,monospace;background:#eaf1f3;padding:1px 5px;overflow-wrap:anywhere}
+footer{border-top:10px solid var(--lawn);background:var(--vinyl)}
+footer div{max-width:1080px;margin:0 auto;padding:30px clamp(18px,4vw,40px) 44px}footer p{margin:0 0 10px;font-size:16px}
+@media(max-width:640px){body{font-size:17px}.pair{grid-template-columns:1fr}th,td{padding:10px 9px;font-size:16px}thead th{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Same words, same links. The main picture shows up four seconds sooner.</h1>
+<p class="lead">This is the home page of Vinyl-Fencing.ca twice. On the left is the page as it is today, on the right the same page after four repairs. Both were loaded on our own computer from an exact copy, with the same slow phone connection.</p>
+
+<div class="fence"><div class="post"></div><div class="panel"><video src="loading.mp4" poster="loading.jpg" width="1000" height="1040" autoplay muted loop playsinline controls aria-label="The home page loading, today on the left and repaired on the right"></video></div><div class="post"></div></div>
+<div class="lawn"></div>
+<p class="note">Real speed. First words: 3.3 seconds today, 1.0 second repaired. Main picture: 6.6 seconds today, 2.6 seconds repaired.</p>
+
+<table>
+<thead><tr><th>Three test runs each</th><th>Today</th><th>Repaired</th></tr></thead>
+<tbody>
+<tr><th>Google's Lighthouse score for phones</th><td class="was">68, 70, 70</td><td class="now">98, 92, 91</td></tr>
+<tr><th>Main picture on the screen</th><td class="was">7.7, 6.7, 6.8 s</td><td class="now">2.3, 3.4, 3.4 s</td></tr>
+<tr><th>Data to download</th><td class="was">898 KB</td><td class="now">644 to 679 KB</td></tr>
+<tr><th>Words and links</th><td>775 and 81</td><td>775 and 81</td></tr>
+<tr><th>Title, description, headings</th><td colspan="2">Not changed</td></tr>
+</tbody>
+</table>
+<p class="note">Your live page scored 63 in our one test, a little below the copy.</p>
+
+<h2>The four repairs</h2>
+<div class="fixes">
+<div><h3>The first picture stopped waiting in line</h3><p>WP Rocket holds pictures back until somebody scrolls to them. That's right for the ones further down, but your main picture and your logo were on the same list. Now they load first.</p></div>
+<div><h3>The scripts let the page go first</h3><p>Three scripts at the top had to arrive before anything could be drawn. Now all eleven let the page go first. They still run, just a moment later.</p></div>
+<div><h3>The styles travel with the page</h3><p>The browser fetched eight style files, 131 KB, before it showed anything. The 29 KB the page really uses now come inside it, and the full files follow.</p></div>
+<div><h3>The server packs its files</h3><p>Your scripts and style files leave the server unpacked. jQuery is 87 KB and could be 30. <code>style.css</code> is 77 KB and could be 18. On most servers that's one setting.</p></div>
+</div>
+<p>WP Rocket has switches of its own for part of this. We'd try those before adding any code.</p>
+
+<h2>Your master design system isn't switched on</h2>
+<p>All 43 of your pages load it. But each of its 85 rules only works inside a wrapper called <code>.vf-modern</code>, and none of the 43 pages has that wrapper, so today it changes nothing. The Welland page looks right because it carries its own copy of the rules.</p>
+<p>Meanwhile the pages have collected 1,092 styles written straight into the text. The Lake Erie page alone has 187. So we poured that page into the layout of your Welland page:</p>
+<div class="pair">
+<figure><img src="erie-before.jpg" width="810" height="1340" loading="lazy" alt="Part of the Lake Erie page today: one narrow column, the four foundation figures stacked under each other"><figcaption><span class="was">Today.</span> Lake Erie Wind Conditions, one narrow column.</figcaption></figure>
+<figure><img src="erie-after.jpg" width="1090" height="1310" loading="lazy" alt="The same part in the Welland layout: full width, the four foundation figures in one row"><figcaption><span class="now">In the Welland layout.</span> The same text, full width, the four figures in one row.</figcaption></figure>
+</div>
+<p>All 2,103 words, 13 links and 32 headings are still there. Of the 187 styles, 170 sat in the article itself. Now none do.</p>
+
+<h2>Smaller things for the list</h2>
+<ul>
+<li>In <code>cta_bar.css</code>, line 477, a bracket is opened and never closed.</li>
+<li>119 of your 349 pictures have no description. 114 have no size, which makes a page jump while it loads.</li>
+<li>Three pages have two main headings.</li>
+<li>Contact us is your heaviest page, with 2.2 MB.</li>
+</ul>
+
+<h2>What's already good and stays as it is</h2>
+<p>We found no broken file and no script error, and nothing slides sideways on a phone. Every page has its own title and description. None of the 91 inner links we tested is dead.</p>
+</main>
+<footer><div>
+<p>We only read your public pages, and we sent no forms. There's no copy of your site online, because a double could hurt your Google rankings.</p>
+<p>Search engines are told to skip this page. It comes down the day you say so.</p>
+<p>Dry Run Studio, 2 January 2027</p>
+</div></footer>
+</body>
+</html>
