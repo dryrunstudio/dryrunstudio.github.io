@@ -1,0 +1,19 @@
+'use strict';
+reset();let acc=0,last=0,vis=true;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+// the moves, live, on the page
+const mini=(id,w,h,name,fn)=>{const f=document.createElement('figure'),c=document.createElement('canvas'),q=document.createElement('figcaption');c.width=w;c.height=h;q.textContent=name;f.append(c,q);document.getElementById(id).append(f);const g=c.getContext('2d'),im=g.createImageData(w,h),b=new Uint32Array(im.data.buffer);return t=>{b.fill(0);for(let x=4;x<w-4;x++)b[(h-4)*w+x]=COL[M.floor*6+3];fn(b,w,h,t);g.putImageData(im,0,0)}};
+const NAMES={idle:'Stand',walk:'Walk',run:'Run',jump:'Jump',fall:'Fall',land:'Land',throw:'Throw the bell',pull:'Drag',still:'Hold your breath',caught:'Caught'},minis=[];
+for(const n in NAMES){const v=MOVES[n],len=v.n+(['jump','land','throw','caught'].includes(n)?5:0);minis.push(mini('moves',62,58,NAMES[n],(b,w,h,t)=>{const S=knell(v.f(Math.min(v.n-1,Math.floor(t*v.fps*(len>v.n?.8:1))%len)));shadeSprite(S,b,w,29-S.ax,h-4-S.ay,false,[{x:60,y:10,z:30,r:130,g:1,w:1}],.26)}))}
+const her=[['Keeping watch',t=>({r:0,t,bob:.6*Math.sin(t*1.3),alert:t%6>4.6?.9:0})],['Getting up',t=>{const k=clamp((t%5)-1,0,1.3)/1.3;return{r:k,t,alert:.8,look:.8}}],['Coming',t=>({r:1,t,mv:1,lean:-7,reach:.85,alert:1})],['Feeling for you',t=>({r:1,t,mv:.2,lean:-12-4*Math.sin(t*1.8),reach:1,low:.5+.5*Math.sin(t*2.6),alert:1})]];
+for(const[n,f]of her)minis.push(mini('her',100,100,n,(b,w,h,t)=>{const S=mourner(f(t));shadeSprite(S,b,w,60-S.ax,h-4-S.ay,false,[{x:2,y:40,z:34,r:170,g:1.5,w:1},{x:112,y:6,z:20,r:150,g:1.25,w:0}],.36,.8)}));
+// the candle you can move
+const big=document.getElementById('big'),bg=big.getContext('2d'),bi=bg.createImageData(160,90),bb=new Uint32Array(bi.data.buffer),nm=document.getElementById('nrm'),ng=nm.getContext('2d'),ni=ng.createImageData(72,81),nb2=new Uint32Array(ni.data.buffer);let lx=118,ly=34,hand=0;
+big.addEventListener('pointermove',e=>{const r=big.getBoundingClientRect();lx=(e.clientX-r.left)/r.width*160;ly=(e.clientY-r.top)/r.height*90;hand=1});
+function light(t){if(!hand){lx=80+52*Math.cos(t*.7);ly=40+20*Math.sin(t*1.1)}const S=knell(MOVES.idle.f(Math.floor(t*5)%8)),L=[{x:lx,y:ly,z:22,r:120,g:1.25,w:1}];
+ for(let y=0,k=0;y<90;y++)for(let x=0;x<160;x++,k++){const d=Math.hypot(lx-x,ly-y),f=Math.max(0,1-d/95),D=B4[(y&3)*4+(x&3)],u=(x+(Math.floor(y/20)&1)*9)%18,v=y%20,w=v<15&&u<11&&DAM[v][u]==='#';const fl=y>78,s=(fl?.1:.13)*5.4+f*f*4.6+(w&&!fl?.4:-.2)+D*.55;bb[k]=(f*f>.12+D*.1?WARM:COLD)[(fl?M.floor:M.pap)*6+clamp(Math.round(s),0,5)]}
+ shadeSprite(S,bb,160,72-S.ax,82-S.ay,false,L,.14);const X=Math.round(lx),Y=Math.round(ly);for(const[i,j,c]of[[0,-3,4],[0,-2,5],[-1,-1,4],[0,-1,5],[1,-1,4],[-1,0,4],[0,0,5],[1,0,4],[0,1,4]])if(X+i>=0&&X+i<160&&Y+j>=0&&Y+j<90)bb[(Y+j)*160+X+i]=COL[M.brass*6+c];for(let j=2;j<9;j++)for(let i=-1;i<2;i++)if(X+i>=0&&X+i<160&&Y+j>=0&&Y+j<90)bb[(Y+j)*160+X+i]=COL[M.linen*6+(i<0?5:i?3:4)];bg.putImageData(bi,0,0);
+ nb2.fill(0);for(let y=0;y<S.h;y++)for(let x=0;x<S.w;x++){const i=y*S.w+x;if(!S.m[i])continue;const a=S.nx[i],b=-S.ny[i],c=Math.sqrt(Math.max(0,1-a*a-b*b)),q=(y+20)*72+x;if(q>=0&&q<nb2.length)nb2[q]=((255<<24)|(Math.round(c*127+128)<<16)|(Math.round(b*127+128)<<8)|Math.round(a*127+128))>>>0}ng.putImageData(ni,0,0)}
+document.getElementById('mute').onclick=e=>{e.target.textContent=SND.mute()?'Sound on':'Sound off';e.target.blur()};document.getElementById('again').onclick=e=>{document.body.classList.remove('done');hint={};reset();cv.focus()};
+let mt=0;function loop(n){requestAnimationFrame(loop);const d=Math.min(.1,(n-last)/1000);last=n;if(vis){acc+=d;let k=0;while(acc>=1/60&&k++<5){step();acc-=1/60}draw()}if(n-mt>66&&scrollY>40){mt=n;const t=n/1000;for(const m of minis)m(t);light(t)}}
+for(const m of minis)m(1);light(1);if(!window.TEST)requestAnimationFrame(n=>{last=n;loop(n)});

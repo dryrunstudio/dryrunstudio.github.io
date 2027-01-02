@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Knell</title>
+<meta name="description" content="A main character for a 2D horror game, in a small dark room you can play."><meta name="theme-color" content="#08090c">
+<style>
+@font-face{font-family:Jacquard;src:url(Jacquard24-Regular.ttf);font-display:swap}@font-face{font-family:Jersey;src:url(Jersey15-Regular.ttf);font-display:swap}
+*{box-sizing:border-box}html{background:#08090c}body{margin:0;color:#b9b5a6;font:23px/1.34 Jersey,monospace;-webkit-font-smoothing:none}
+canvas{image-rendering:pixelated;display:block;height:auto}
+#stage{position:relative;margin:0 auto;width:min(100%,calc((100vh - 74px)*16/9))}#game{width:100%;aspect-ratio:16/9;background:#050509;touch-action:none}
+#say{position:absolute;left:4%;right:4%;bottom:5.5%;margin:0;text-align:center;font-size:clamp(17px,2.9vw,34px);line-height:1.1;color:#f2e9cc;text-shadow:0 2px 0 #050509,2px 0 0 #050509,-2px 0 0 #050509,0 -2px 0 #050509;opacity:0;transition:opacity .35s;pointer-events:none}#say.on{opacity:1}
+#again{display:none;position:absolute;left:50%;top:56%;transform:translate(-50%,-50%)}.done #again{display:block}
+button{font:inherit;color:#f2e9cc;background:#1a2a2b;border:0;box-shadow:0 -3px 0 #29504a,0 3px 0 #0a1416,-3px 0 0 #1b3936,3px 0 0 #102223;padding:7px 16px 9px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}button:hover{background:#234641}button:focus-visible{outline:3px solid #e9b947;outline-offset:5px}button.on{background:#7c4b17}
+#keys{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:center;align-items:center;margin:13px 14px 0;color:#8f8c80}#keys b{font-weight:400;color:#e9b947}#mute{font-size:20px;padding:2px 12px 4px}
+#pad,.tp{display:none}@media (pointer:coarse){#stage{width:100%}#pad{display:flex;justify-content:space-between;gap:12px;padding:16px 14px 4px;max-width:720px;margin:auto}#pad div{display:flex;gap:12px;flex-wrap:wrap}#pad div:first-child{flex-wrap:nowrap;align-items:flex-end}#pad div+div{justify-content:flex-end;max-width:220px}#pad button{min-width:62px;min-height:58px}.kb{display:none}.tp{display:block;text-align:center}}
+main{max-width:1060px;margin:0 auto;padding:64px 22px 90px}h1{font:400 clamp(84px,15vw,168px)/.8 Jacquard,serif;color:#f2e9cc;margin:0 0 26px -4px}h2{font:400 clamp(44px,6vw,64px)/1 Jacquard,serif;color:#f2e9cc;margin:84px 0 12px}p{max-width:58ch;margin:0 0 14px}
+#moves{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 14px;margin-top:26px}#moves figure,#her figure{margin:0}#moves canvas,#her canvas{width:100%}figcaption{text-align:center;color:#8f8c80;margin-top:2px}#her{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+#lit{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:22px;align-items:end}#lit canvas{width:100%}#big{cursor:none;touch-action:pan-y}
+@media (max-width:640px){body{font-size:21px}#moves{grid-template-columns:repeat(3,1fr)}#her{grid-template-columns:repeat(2,1fr)}main{padding-top:44px}}
+</style></head><body>
+<div id="stage"><canvas id="game" tabindex="0" aria-label="Knell, a small horror room you can play with the arrow keys"></canvas><p id="say" aria-live="polite"></p><button id="again">Play again</button></div>
+<div id="pad"><div><button data-k="l" aria-label="Left">&#9664;</button><button data-k="r" aria-label="Right">&#9654;</button></div><div><button data-k="run">Run</button><button data-k="jump">Jump</button><button data-k="act">Hand</button><button data-k="still">Breath</button></div></div>
+<div id="keys"><span class="kb"><b>&#8592; &#8594;</b> walk</span><span class="kb"><b>Shift</b> run</span><span class="kb"><b>Space</b> jump</span><span class="kb"><b>X</b> throw the bell, drag the footstool</span><span class="kb"><b>&#8595;</b> hold your breath</span><span class="tp"><b>Hand</b> throws the bell and drags the footstool. <b>Breath</b>: hold it when she comes close.</span><button id="mute">Sound off</button></div>
+<main><h1>Knell</h1>
+<p>Buried with a coin on each eye and a bell on a string, in case somebody had made a mistake. Somebody had. One coin is gone. The bell came along.</p>
+<p>The woman in black is keeping watch. She can't see through the veil, so she listens. Running carries far, walking doesn't, and the bell carries furthest of all. Throw it where you aren't.</p>
+<h2>Ten moves</h2><p>51 frames, about 42 pixels tall, drawn for a 320 by 180 screen. Steps are timed to the ground, so the feet don't slide.</p><div id="moves"></div>
+<h2>Takes your light</h2><p>Every frame comes twice. The second one says which way each pixel faces, and that's the normal map 2D lights in Unity and Godot read. Move the candle.</p><div id="lit"><canvas id="big" width="160" height="90"></canvas><canvas id="nrm" width="72" height="81"></canvas></div>
+<h2>The one who listens</h2><p>Sitting, rising, walking, feeling for you in the dark. The veil leaves out every second pixel, so the room shows through it.</p><div id="her"></div>
+</main>
+<script src="art.js"></script><script src="light.js"></script><script src="room.js"></script><script src="sound.js"></script><script src="game.js"></script><script src="main.js"></script></body></html>
