@@ -100,5 +100,6 @@ film.addEventListener('play',()=>{go.hidden=true;film.controls=true});
 go.addEventListener('click',()=>film.play());
 document.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',()=>{film.currentTime=+b.dataset.t;film.play();if(innerWidth<861)film.scrollIntoView({block:'start',behavior:'smooth'})}));
 </script>
+<script>/[?&]v=/.test(location.search)||/Headless/.test(navigator.userAgent)||(new Image().src="https://github.com/dryrunstudio/dryrunstudio.github.io/releases/download/seen/twelve-lanterns.png")</script>
 </body>
 </html>

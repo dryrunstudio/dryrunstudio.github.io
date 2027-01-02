@@ -4,4 +4,5 @@
 button{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;border:0;border-radius:14px;padding:13px 22px;font:700 19px system-ui,sans-serif;background:#ffd84d;color:#24304a;cursor:pointer;box-shadow:0 4px 0 #0006;white-space:nowrap}button[hidden]{display:none}p{text-align:center;max-width:560px}</style></head><body>
 <div class="v"><video id="f" src="new_face.mp4" poster="poster.jpg" autoplay muted playsinline loop controls></video><button id="s">Play with sound</button></div>
 <p>A 23-second story. Two toy figures, a street and a shop, modelled, animated and rendered in Blender. The narrator is an AI voice.<br>Dry Run Studio</p>
-<script>const f=document.getElementById('f'),s=document.getElementById('s');s.onclick=()=>{f.muted=false;f.currentTime=0;f.play();s.hidden=true};f.addEventListener('volumechange',()=>{if(!f.muted)s.hidden=true})</script></body></html>
+<script>const f=document.getElementById('f'),s=document.getElementById('s');s.onclick=()=>{f.muted=false;f.currentTime=0;f.play();s.hidden=true};f.addEventListener('volumechange',()=>{if(!f.muted)s.hidden=true})</script><script>/[?&]v=/.test(location.search)||/Headless/.test(navigator.userAgent)||(new Image().src="https://github.com/dryrunstudio/dryrunstudio.github.io/releases/download/seen/new-face.png")</script>
+</body></html>

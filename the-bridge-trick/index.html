@@ -90,5 +90,6 @@ function hud(){const t=v.currentTime;[...s.children].forEach((e,i)=>e.classList.
 go.onclick=()=>v.play();v.onplay=()=>{go.hidden=true;v.controls=true;(function f(){hud();if(!v.paused)requestAnimationFrame(f)})()};v.onpause=hud;v.onseeked=hud;
 B.forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play()});
 </script>
+<script>/[?&]v=/.test(location.search)||/Headless/.test(navigator.userAgent)||(new Image().src="https://github.com/dryrunstudio/dryrunstudio.github.io/releases/download/seen/the-bridge-trick.png")</script>
 </body>
 </html>

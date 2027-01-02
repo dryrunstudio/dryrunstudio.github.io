@@ -62,5 +62,6 @@ pb.onclick=()=>go();
 document.getElementById('bell').onclick=()=>{try{const A=new (window.AudioContext||webkitAudioContext)(),n=A.currentTime;Array.of([1180,.22,1.6],[3257,.1,.9],[6370,.05,.4]).forEach(([f,g,d])=>{const o=A.createOscillator(),k=A.createGain();o.frequency.value=f;k.gain.setValueAtTime(g,n);k.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(k).connect(A.destination);o.start(n);o.stop(n+d)})}catch(e){}
 document.querySelector('.film').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});go(81.9)};
 </script>
+<script>/[?&]v=/.test(location.search)||/Headless/.test(navigator.userAgent)||(new Image().src="https://github.com/dryrunstudio/dryrunstudio.github.io/releases/download/seen/terrier-and-tom.png")</script>
 </body>
 </html>
