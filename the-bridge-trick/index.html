@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The bridge trick</title>
+<meta name="description" content="A 19-second boat and helicopter chase, cut by Dry Run Studio.">
+<style>
+@font-face{font-family:"Rubik";src:url(rubik.woff) format("woff");font-weight:300 900;font-display:swap}
+:root{--deep:#06303f;--sea:#0a5c72;--shoal:#1597a5;--foam:#f2fbf9;--sand:#ffcd52;--mist:#b9dfe1;--film:min(82svh,800px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--deep);color:var(--foam);font:400 1.08rem/1.5 "Rubik",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+h1,h2{font-weight:850;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+p{max-width:33rem;text-wrap:pretty}
+video{display:block;width:100%;aspect-ratio:9/16;height:auto;background:#0c4354;border-radius:20px}
+.sea{position:relative;background:radial-gradient(120% 70% at 78% 0,var(--shoal),transparent 62%),linear-gradient(var(--sea),var(--deep));padding:2.2rem 6vw 5rem}
+.wake{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:relative;display:grid;grid-template-columns:calc(var(--film)*9/16) minmax(0,37rem);gap:6vw;justify-content:center;align-items:center}
+.film{position:relative}
+.film video{box-shadow:0 2.2rem 5rem rgba(2,22,30,.55)}
+.go{position:absolute;inset:0;margin:auto;width:5.6rem;height:5.6rem;border:0;border-radius:50%;background:var(--sand);display:grid;place-items:center;cursor:pointer;box-shadow:0 .6rem 2rem rgba(2,22,30,.5)}
+.go:hover{background:#ffe08f}
+.go svg{width:2.2rem;height:2.2rem;margin-left:.35rem;fill:var(--deep)}
+.go[hidden]{display:none}
+h1{font-size:clamp(3.2rem,7.2vw,6.4rem);margin:.9rem 0 1.4rem}
+.stars{display:flex;gap:.5rem;height:2.5rem}
+.stars svg{width:2.5rem;height:2.5rem;fill:rgba(3,30,40,.45);stroke:rgba(242,251,249,.5);stroke-width:1.4;transition:fill .15s,transform .25s}
+.stars svg.on{fill:var(--foam);stroke:#06303f;transform:scale(1.12)}
+.jumps{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:.15rem}
+.jumps button{display:grid;grid-template-columns:3.6rem 1fr;gap:.6rem;width:100%;text-align:left;font:500 1.12rem/1.3 "Rubik",system-ui,sans-serif;color:var(--foam);background:none;border:0;border-radius:.7rem;padding:.5rem .7rem;margin-left:-.7rem;cursor:pointer}
+.jumps button span{color:var(--mist);font-feature-settings:"tnum"}
+.jumps button:hover,.jumps button.now{background:rgba(255,205,82,.16);color:var(--sand)}
+button:focus-visible,video:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.more{max-width:78rem;margin:0 auto;padding:1rem 6vw 6rem;display:grid;grid-template-columns:minmax(0,1fr) 16rem 16rem;gap:4vw;align-items:start}
+.more h2{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:1.1rem}
+.more p+p{margin-top:1rem}
+.soft{color:var(--mist);font-size:.98rem}
+figcaption{margin-top:.8rem;color:var(--mist);font-size:1rem}
+figcaption b{display:block;color:var(--foam);font-weight:600;font-size:1.1rem}
+@media(max-width:900px){
+ .sea{padding:1.1rem 6vw 3rem}
+ .top{grid-template-columns:1fr;gap:1.8rem}
+ .film{width:min(88vw,26rem);margin:0 auto}
+ .more{grid-template-columns:1fr;gap:2.4rem;padding-bottom:4rem}
+ .more figure{width:min(88vw,22rem)}
+}
+@media(prefers-reduced-motion:reduce){.stars svg{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="sea">
+<svg class="wake" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 860C260 700 360 900 640 760S900 380 1180 330s250-210 340-330" fill="none" stroke="#f2fbf9" stroke-opacity=".13" stroke-width="46" stroke-linecap="round"/><path d="M-40 860C260 700 360 900 640 760S900 380 1180 330s250-210 340-330" fill="none" stroke="#f2fbf9" stroke-opacity=".2" stroke-width="9" stroke-dasharray="70 26" stroke-linecap="round"/></svg>
+<div class="top">
+<div class="film"><video id="v" src="the-bridge-trick.mp4" poster="the-bridge-trick.jpg" playsinline loop preload="metadata"></video><button class="go" id="go" aria-label="Play the chase with sound"><svg viewBox="0 0 24 24"><path d="M5 2.5v19l16-9.5z"/></svg></button></div>
+<div>
+<div class="stars" id="s" aria-hidden="true"></div>
+<h1>The bridge trick</h1>
+<p>Every GTA player knows it. Five stars, a helicopter on your neck, so you hide under a bridge and wait. Here it is for real, in 19 seconds.</p>
+<ul class="jumps" id="j">
+<li><button data-t="0"><span>0:00</span>Steal a boat</button></li>
+<li><button data-t="3.2"><span>0:03</span>Three stars, and the helicopter shows up</button></li>
+<li><button data-t="8.8"><span>0:08</span>Five stars</button></li>
+<li><button data-t="11.2"><span>0:11</span>Find a bridge</button></li>
+<li><button data-t="12.8"><span>0:12</span>The music drops out</button></li>
+<li><button data-t="16"><span>0:16</span>The stars go out</button></li>
+<li><button data-t="17.6"><span>0:17</span>A bigger boat, and it starts again</button></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="more">
+<div>
+<h2>Sixteen clips that never met</h2>
+<p>Nobody filmed this chase. It's made of sixteen free stock clips, shot by at least a dozen people in different places. The cut turns them into one.</p>
+<p>We also made the stars, the map, the words, the colour, the music and the sound. The helicopters you hear are the real ones. There is no game footage in it, and no game sound.</p>
+<p class="soft">Footage from Pexels: Logan Voss, Kelly, Hamza Al Hasson, Eyüp Can Çağlar, Yhonatan GT, Ronald Hayward, Be The Observer, Sutha Hasan, Ron Lach, Beata L., Chris The Island, Wildo Ríos Méndez and others.</p>
+<p class="soft">Dry Run Studio</p>
+</div>
+<figure><video src="return-2026.mp4" poster="return-2026.jpg" controls playsinline preload="none"></video><figcaption><b>I tried to return 2026</b>24 seconds, all built in 3D</figcaption></figure>
+<figure><video src="year-of-the-goat.mp4" poster="year-of-the-goat.jpg" controls playsinline preload="none"></video><figcaption><b>Who does 2027 like?</b>39 seconds, twelve paper lanterns</figcaption></figure>
+</section>
+</main>
+<script>
+const v=document.getElementById('v'),go=document.getElementById('go'),s=document.getElementById('s'),B=[...document.querySelectorAll('#j button')],UP=[.8,1.6,3.2,4.8,8.8],OFF=[17.28,16.96,16.64,16.32,16];
+s.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></svg>'.repeat(5);
+function hud(){const t=v.currentTime;[...s.children].forEach((e,i)=>e.classList.toggle('on',t>=UP[i]&&t<OFF[i]));let k=0;B.forEach((b,i)=>{if(t>=+b.dataset.t-.05)k=i});B.forEach((b,i)=>b.classList.toggle('now',!v.paused&&i===k))}
+go.onclick=()=>v.play();v.onplay=()=>{go.hidden=true;v.controls=true;(function f(){hud();if(!v.paused)requestAnimationFrame(f)})()};v.onpause=hud;v.onseeked=hud;
+B.forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play()});
+</script>
+</body>
+</html>
