@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A robot butler, re-cut</title>
+<meta name="description" content="Seventy seconds of a 1940 film, cut and captioned like a commentary video. Sound on.">
+<style>
+@font-face{font-family:Rubik;src:url(rubik.ttf);font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#ff702c}
+body{margin:0;color:#18100c;font:500 19px/1.55 Rubik,"Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:max(min(900px,100%),min(1240px,100%,calc((100vh - 285px)*1.7778 + 380px)));margin:0 auto;padding:38px 24px 70px}
+h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1;font-weight:900;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:0 0 26px;max-width:58ch;font-size:1.15rem}
+.film{position:relative;background:#18100c;border:12px solid #18100c;border-radius:22px;overflow:hidden;aspect-ratio:16/9}
+video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#18100c}
+#raw{visibility:hidden;pointer-events:none}
+.plain #raw{visibility:visible}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:4px solid #18100c;outline-offset:4px}
+.film :focus-visible{outline-color:#faf7f0;outline-offset:-8px}
+.play{position:absolute;inset:0;width:100%;display:grid;place-items:end start;padding:24px}
+.play span{background:#faf7f0;padding:14px 24px;border-radius:14px;font-weight:800;font-size:1.35rem;transform:rotate(-2deg)}
+.play:hover span{background:#fff;transform:rotate(1deg)}
+.hold{display:block;width:100%;margin:16px 0 0;padding:17px 20px;border-radius:18px;background:#faf7f0;font-weight:800;font-size:1.15rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold:hover{background:#fff}.plain .hold{background:#18100c;color:#faf7f0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 36px}
+.jump{list-style:none;margin:0;padding:0}
+.jump li:first-child button{border-top:3px solid #18100c}
+.jump button{width:100%;text-align:left;display:flex;gap:12px;padding:11px 0;border-bottom:3px solid #18100c;font-weight:600;line-height:1.25}
+.jump b{font-weight:900;font-variant-numeric:tabular-nums;min-width:2.6em}
+.jump button:hover{background:#ff8a50}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;margin-top:54px}
+h2{font-size:1.7rem;line-height:1.1;font-weight:900;margin:0 0 10px}
+p{margin:0 0 14px;max-width:60ch}
+footer{margin-top:40px;font-weight:700}
+@media(max-width:940px){.top{grid-template-columns:1fr}.jump{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:26px}.jump li:nth-child(2) button{border-top:3px solid #18100c}}
+@media(max-width:760px){body{font-size:18px}main{padding:24px 14px 50px}.film{border-width:7px;border-radius:14px}.two{grid-template-columns:1fr;margin-top:40px}.play{padding:12px}.play span{font-size:1.1rem;padding:11px 18px}}
+@media(prefers-reduced-motion:reduce){.play span{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>No host. No voice‑over. Just the edit.</h1>
+<p class="lead">In 1940 somebody filmed a robot butler with a straight face. We took the first three minutes and cut them into seventy seconds of commentary.</p>
+<div class="top"><div>
+<div class="film" id="film">
+<video id="cut" src="roll-oh-edit.mp4" poster="still.jpg" playsinline preload="metadata"></video>
+<video id="raw" src="without.mp4" playsinline muted preload="auto" aria-hidden="true" tabindex="-1"></video>
+<button class="play" id="play" aria-label="Play the edit"><span>Play, sound on</span></button>
+</div>
+<button class="hold" id="hold" aria-pressed="false">Hold this to see it without the edit</button>
+</div>
+<ul class="jump" aria-label="Jump to a joke">
+<li><button data-t="5.5"><b>0:05</b>What she hears</button></li>
+<li><button data-t="14.8"><b>0:15</b>Good or bad?</button></li>
+<li><button data-t="27.8"><b>0:28</b>Voice control, 1940</button></li>
+<li><button data-t="33.8"><b>0:34</b>The mailman</button></li>
+<li><button data-t="43.4"><b>0:43</b>His finger</button></li>
+<li><button data-t="46.1"><b>0:46</b>Vacuum feet</button></li>
+<li><button data-t="54.2"><b>0:54</b>Dinner</button></li>
+<li><button data-t="57.9"><b>0:58</b>The ninth button</button></li>
+</ul></div>
+<div class="two">
+<section><h2>What was there</h2><p>“Leave It to Roll-Oh”, a real film from 1940, now in the public domain. Two actors, one robot made of metal boxes, and nobody in it thinks they are in a comedy.</p></section>
+<section><h2>What we added</h2><p>The cuts, the zooms, the captions, the freeze frames and every joke on screen. All sounds and music apart from the film’s own are made by us, so there is nothing to license and nothing to claim.</p></section>
+<section><h2>With your footage</h2><p>You send the recording and the clips. You get the finished video back, ready to upload: dead air gone, zooms where the joke lands, captions, reaction sounds and a few jokes you didn’t have to write.</p></section>
+<section><h2>Long ones too</h2><p>A 30 to 60 minute commentary is mostly rhythm: when to cut, when to let it sit, when to step in. That is the part we like.</p></section>
+</div>
+<footer>Dry Run Studio</footer>
+</main>
+<script>
+(()=>{const $=i=>document.getElementById(i),c=$('cut'),r=$('raw'),f=$('film'),p=$('play'),h=$('hold');
+const go=()=>{p.hidden=true;p.style.display='none';c.controls=true;c.play().catch(()=>{})};
+p.onclick=go;
+const sync=()=>{if(Math.abs(r.currentTime-c.currentTime)>.12)r.currentTime=c.currentTime};
+c.addEventListener('play',()=>{sync();r.play().catch(()=>{})});c.addEventListener('pause',()=>{r.pause();sync()});c.addEventListener('seeked',sync);c.addEventListener('timeupdate',sync);
+let on=false;const set=v=>{if(v===on)return;on=v;if(v){if(p.style.display!=='none')go();sync()}f.classList.toggle('plain',v);document.body.classList.toggle('plain',v);r.muted=!v;c.muted=v;h.setAttribute('aria-pressed',v);h.textContent=v?'This is the film as it was. Let go.':'Hold this to see it without the edit'};
+h.addEventListener('pointerdown',e=>{h.setPointerCapture(e.pointerId);set(true)});for(const e of['pointerup','pointercancel','lostpointercapture'])h.addEventListener(e,()=>set(false));
+h.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();set(true)}});h.addEventListener('keyup',()=>set(false));h.addEventListener('blur',()=>set(false));h.addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelectorAll('.jump button').forEach(b=>b.onclick=()=>{c.currentTime=+b.dataset.t;go();f.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+})();
+</script>
+</body>
+</html>
