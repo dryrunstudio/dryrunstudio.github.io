@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Onion, a two-minute film</title>
+<meta name="description" content="A sailor eats a tulip bulb worth 3,000 florins. Two minutes, with sound.">
+<style>
+@font-face{font-family:Fell;src:url(fell.ttf);font-display:swap}
+@font-face{font-family:Fell;src:url(fell-italic.ttf);font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+html{background:#454e48}
+body{margin:0;color:#f3eee2;font:400 20px/1.5 Fell,Georgia,serif;background:radial-gradient(1100px 620px at 50% 180px,#7d877e 0,#5f6962 45%,rgba(69,78,72,0) 100%) no-repeat,#454e48;-webkit-font-smoothing:antialiased}
+main{width:min(1120px,92vw);margin:0 auto;padding:44px 0 72px}
+.frame{position:relative;padding:22px;background:#0f0d0c;box-shadow:inset 0 1px 0 #4a413a,0 26px 50px rgba(0,0,0,.42),0 7px 12px rgba(0,0,0,.34)}
+.frame::before{content:"";position:absolute;inset:6px;--a:#332c28 0 3px,#0b0908 3px 6px;
+ background:repeating-linear-gradient(90deg,var(--a)) 0 0/100% 9px no-repeat,repeating-linear-gradient(90deg,var(--a)) 0 100%/100% 9px no-repeat,repeating-linear-gradient(0deg,var(--a)) 0 0/9px 100% no-repeat,repeating-linear-gradient(0deg,var(--a)) 100% 0/9px 100% no-repeat}
+.frame>*{position:relative;display:block;width:100%;outline:2px solid #8b6f3c}
+.film{width:min(100%,calc((100vh - 200px)*1.7778));min-width:min(100%,640px);margin:0 auto}
+.film video{aspect-ratio:16/9;background:#0f0d0c}
+.film button{position:absolute;left:46px;bottom:46px;width:auto;outline:0;border:0;cursor:pointer;padding:10px 24px 9px 20px;font:400 25px/1.2 Fell,Georgia,serif;color:#fff8ea;background:#9d1f38;display:flex;align-items:center;gap:13px}
+.film button:hover{background:#b62844}
+.film button:focus-visible{outline:3px solid #fff8ea;outline-offset:3px}
+.film button svg{width:17px;height:20px;fill:currentColor}
+.about{display:grid;grid-template-columns:5fr 7fr;gap:20px 56px;margin:46px auto 0;align-items:start}
+h1{font-weight:400;font-size:clamp(58px,8.2vw,104px);line-height:.9;margin:0;letter-spacing:-.01em}
+.about .lead{font-size:clamp(24px,2.5vw,30px);line-height:1.28;margin:0 0 20px}
+p{margin:0 0 14px;max-width:62ch}
+h2{font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1;margin:72px 0 30px}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 30px}
+figure{margin:0}
+.cast .frame{padding:13px}
+.cast .frame::before{inset:4px;background-size:100% 5px,100% 5px,5px 100%,5px 100%}
+.cast img{height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0}
+figcaption{margin-top:15px;font-size:18px;line-height:1.38}
+figcaption b{display:block;font-weight:400;font-size:25px;line-height:1.15;margin-bottom:4px}
+.dog{grid-column:1/-1;display:grid;grid-template-columns:2fr 2fr;gap:30px;align-items:center}
+.dog .frame{width:100%}
+.dog img{aspect-ratio:620/560}
+.small{margin-top:66px;font-size:18px;line-height:1.5}
+.small p{max-width:78ch}
+@media(max-width:760px){body{font-size:19px}main{padding-top:20px}.frame{padding:13px}.frame::before{inset:4px;background-size:100% 5px,100% 5px,5px 100%,5px 100%}.film button{left:26px;bottom:26px;font-size:21px;padding:8px 18px 7px 15px}.about{grid-template-columns:1fr;margin-top:32px}.cast{grid-template-columns:1fr 1fr;gap:28px 18px}figcaption{font-size:17px}.dog{gap:18px}h2{margin-top:56px}}
+</style>
+</head>
+<body>
+<main>
+<div class="frame film">
+<video id="v" controls playsinline preload="metadata" poster="still.jpg" src="the-onion.mp4"></video>
+</div>
+<section class="about">
+<h1>The Onion</h1>
+<div>
+<p class="lead">A sailor eats a tulip bulb worth 3,000 florins. Two minutes, with sound.</p>
+<p>All I had was a voice: two minutes out of an old audiobook. I trimmed it, went looking for pictures, and cast the story from paintings in the Rijksmuseum. Then I cut the people out, gave them jaws, eyelids and necks that move, and put them in rooms built from other paintings.</p>
+<p>The music is La Folia, an old dance tune whose name means madness. I made it for this film, along with every other sound.</p>
+</div>
+</section>
+<h2>Who plays whom</h2>
+<div class="cast">
+<figure><div class="frame"><img src="sailor.jpg" alt="Painting of a grinning man in a black hat with a red feather, holding a jug" width="460" height="613"></div><figcaption><b>The sailor</b>Pekelharing, by Judith Leyster, 1629. He was a clown in Dutch farces, and his name means pickled herring.</figcaption></figure>
+<figure><div class="frame"><img src="merchant.jpg" alt="Painting of a standing man with a red beard, dressed in black with a white ruff" width="460" height="613"></div><figcaption><b>The merchant</b>Lucas de Clercq, by Frans Hals, about 1635. He was a merchant in real life too.</figcaption></figure>
+<figure><div class="frame"><img src="wife.jpg" alt="Painting of a woman in black with a white cap and a wide white collar" width="460" height="613"></div><figcaption><b>His wife</b>Feyntje van Steenkiste, by Frans Hals, 1635. She really was married to him.</figcaption></figure>
+<figure><div class="frame"><img src="clerk.jpg" alt="Painting of a man with long brown hair and a lace collar, one arm over his chair" width="460" height="613"></div><figcaption><b>The clerk</b>Jan van de Poll, by Frans Hals, about 1637. He was mayor of Amsterdam seven times. Here he looks for an onion.</figcaption></figure>
+<figure class="dog"><div class="frame"><img src="dog.jpg" alt="Painting of a brown and white spaniel in a landscape" width="620" height="558"></div><figcaption><b>The dog</b>A spaniel, by Paulus Potter, 1653.</figcaption></figure>
+</div>
+<div class="small">
+<p>Also on stage: Rembrandt’s Syndics and Thomas de Keyser’s civic guards, Jan Steen’s Sick Woman, Burgomaster of Delft and Prince’s Day, Jacob van Ruisdael’s windmill, Abraham Storck’s ships, Paulus Potter’s bulls, still lifes by Floris van Dijck and Willem Heda, Jacob Marrel’s tulips, and a herring drawn in the 1500s. All of them belong to the Rijksmuseum and are in the public domain.</p>
+<p>The words are from Charles Mackay’s book on the madness of crowds, 1841, read by David Higham for LibriVox, also public domain. Historians doubt the story ever happened.</p>
+<p>Dry Run Studio, January 2027</p>
+</div>
+</main>
+<script>
+(function(){var v=document.getElementById('v'),b=document.createElement('button');v.controls=false;b.type='button';b.innerHTML='<svg viewBox="0 0 17 20" aria-hidden="true"><path d="M0 0l17 10L0 20z"/></svg>Play, 2:05';
+function go(){b.remove();v.controls=true;v.play();v.focus()}b.onclick=go;v.onclick=function(){if(b.parentNode){go()}};v.parentNode.appendChild(b)})();
+</script>
+</body>
+</html>
