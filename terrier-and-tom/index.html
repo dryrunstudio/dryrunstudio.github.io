@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Terrier and the Tom</title>
+<meta name="description" content="A dog with a plan meets a cat with half a tail. Two minutes, sound on.">
+<style>
+@font-face{font-family:Capra;src:url(caprasimo.ttf);font-display:swap}
+@font-face{font-family:Karla;src:url(karla.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html{background:#6e3d1e}
+body{margin:0;color:#fff6e0;font:400 19px/1.6 Karla,"Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased}
+.wall{background:repeating-linear-gradient(90deg,#2f7568 0 34px,#2a6a5e 34px 68px);padding:34px 24px 54px}
+.in{width:min(1040px,100%,calc((100vh - 190px)*1.7778));min-width:min(100%,620px);margin:0 auto}
+h1,h2{font-family:Capra,Georgia,serif;font-weight:400;margin:0;line-height:1.08}
+h1{font-size:clamp(2.1rem,5.2vw,3.7rem)}
+.lead{margin:8px 0 20px;font-size:1.12rem}
+.film{position:relative;margin:0;background:#1d1207;border:14px solid #e9c25a;box-shadow:0 0 0 3px #8a5a2c inset,0 18px 34px rgba(0,0,0,.34)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#1d1207}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
+:focus-visible{outline:4px solid #fff6e0;outline-offset:4px}
+.play{position:absolute;inset:0;display:grid;place-items:end start;padding:22px}
+.play span{font:400 1.5rem/1 Capra,Georgia,serif;color:#3a1f0d;background:#e9c25a;padding:15px 24px 16px;box-shadow:0 5px 0 #a9822c}
+.play:hover span{background:#f6d674}
+.hotel{position:relative;overflow:hidden;aspect-ratio:1920/1080;background:#2f7568;border-top:16px solid #5b3016}
+.room{position:absolute;left:0;bottom:0;width:100%}
+.room img{display:block;width:100%;height:auto}
+.bell{position:absolute;left:70.6%;bottom:24%;width:13.4%;height:26.5%}
+.bell span{position:absolute;left:50%;bottom:104%;transform:translateX(-50%) rotate(-3deg);width:max-content;max-width:200px;background:#fff6e0;color:#3a1f0d;padding:8px 14px 9px;font-weight:600;line-height:1.25;box-shadow:3px 5px 8px rgba(0,0,0,.3)}
+.bell:hover span{transform:translateX(-50%) rotate(2deg)}
+.desk{background:#6e3d1e;padding:46px 24px 60px}
+.two{width:min(1040px,100%);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
+h2{font-size:1.75rem;color:#e9c25a;margin-bottom:10px}
+p{margin:0 0 14px}
+.small{font-size:.94rem;color:#f0dcb8}
+footer{width:min(1040px,100%);margin:20px auto 0}
+@media(max-width:720px){body{font-size:18px}.wall{padding:22px 14px 34px}.in{min-width:0;width:100%}.film{border-width:8px}.play{padding:12px}.play span{font-size:1.15rem;padding:11px 17px 12px}
+.hotel{aspect-ratio:10/9;border-top-width:10px}.room{width:160%;left:-45%}.bell span{max-width:120px;font-size:.84rem;padding:6px 9px 7px}.two{grid-template-columns:1fr}.desk{padding:34px 18px 46px}}
+</style>
+</head>
+<body>
+<header class="wall"><div class="in">
+<h1>The Terrier and the Tom</h1>
+<p class="lead">A dog with a plan meets a cat with half a tail. Two minutes, sound on.</p>
+<figure class="film"><video id="v" playsinline preload="metadata" poster="still.jpg" src="terrier-and-tom.mp4"></video><button class="play" id="play" aria-label="Play the film, 2 minutes 15"><span>Play, 2:15</span></button></figure>
+</div></header>
+<section class="hotel"><div class="room"><img src="reception.jpg" width="1920" height="1080" alt="A black cat with a bellhop hat, glasses and a bow tie behind a hotel reception desk"><button class="bell" id="bell"><span>Ring for the hotel scene</span></button></div></section>
+<main class="desk"><div class="two">
+<section><h2>How I'd cut yours</h2>
+<p>You send the voiceover, the script, your screenshots and the cat PNGs. I look for the joke in every sentence and put the picture on the word it belongs to. Something new happens every few seconds.</p>
+<p>Extra PNGs and backgrounds come from places that allow it, and you get a list of where each one is from.</p></section>
+<section><h2>What's in this one</h2>
+<p>The story is from <i>Three Men in a Boat</i> by Jerome K. Jerome, 1889, read by Peter Yearsley for LibriVox. Both are free for anyone to use. The moustaches, the hotel and the tail instructions were drawn for this film. The music was written for it too, except the gallop, which is Rossini's.</p>
+<p class="small">Animals, streets, hat, hand, bell, megaphone and fish: photos from Pexels by Dan Galvani Sommavilla, Ган-Эрдэнэ Булгантамир, Edyttka Stawiarska, Katrin Bolovtsova, Diogo Miranda, Valeriia Harbuz, Tony Zohari, George Piskov, Ben Molyneux, Pavel Danilyuk, Willian Santos, cottonbro studio, Mikhail Nilov and Adriana Eugenia Tinajero Cazares. The armour was made for Emperor Ferdinand I in 1549 and is in the Metropolitan Museum of Art.</p></section>
+</div><footer class="small">Dry Run Studio</footer></main>
+<script>
+const v=document.getElementById('v'),pb=document.getElementById('play');
+function go(t){if(t!=null)v.currentTime=t;v.controls=true;pb.hidden=true;pb.style.display='none';v.play().catch(()=>{})}
+pb.onclick=()=>go();
+document.getElementById('bell').onclick=()=>{try{const A=new (window.AudioContext||webkitAudioContext)(),n=A.currentTime;Array.of([1180,.22,1.6],[3257,.1,.9],[6370,.05,.4]).forEach(([f,g,d])=>{const o=A.createOscillator(),k=A.createGain();o.frequency.value=f;k.gain.setValueAtTime(g,n);k.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(k).connect(A.destination);o.start(n);o.stop(n+d)})}catch(e){}
+document.querySelector('.film').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});go(81.9)};
+</script>
+</body>
+</html>
