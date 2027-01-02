@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>She left them white on purpose</title>
+<style>
+@font-face{font-family:Alegreya;src:url(alegreya.ttf);font-weight:400 900;font-display:swap}
+:root{--table:#16276f;--weave:#1b2f80;--sheet:#fbfbf8;--ink:#14171f;--blue:#1e3aa0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 20px/1.5 Alegreya,Georgia,serif;
+background-color:var(--table);background-image:repeating-linear-gradient(0deg,var(--weave) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--weave) 0 1px,transparent 1px 4px)}
+main{display:grid;grid-template-columns:auto minmax(320px,540px);gap:56px;justify-content:center;align-items:start;padding:36px 32px 64px}
+.film{position:sticky;top:36px;margin:0}
+video{display:block;height:min(calc(100vh - 72px),900px);width:auto;max-width:100%;aspect-ratio:4/5;background:var(--sheet);box-shadow:0 2px 3px rgba(5,10,50,.45),0 18px 40px rgba(5,10,50,.45)}
+.sheet{background:var(--sheet);padding:52px 48px 44px;box-shadow:0 2px 3px rgba(5,10,50,.45),0 18px 40px rgba(5,10,50,.4);transform:rotate(.35deg)}
+h1{font-weight:500;font-size:46px;line-height:1.08;letter-spacing:-.01em;color:var(--blue);margin:0 0 18px;text-wrap:balance}
+h2{font-weight:600;font-size:25px;line-height:1.2;color:var(--blue);margin:38px 0 8px}
+p{margin:0 0 14px}
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:0}
+.small{font-size:17px;line-height:1.5;color:#3a4152}
+video:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:940px){
+main{display:block;padding:0 0 40px}
+.film{position:static}
+video{width:100%;height:auto;max-width:none;box-shadow:none}
+.sheet{transform:none;margin:22px 14px 0;padding:34px 24px 28px}
+h1{font-size:36px}
+body{font-size:19px}
+}
+</style>
+</head>
+<body>
+<main>
+<figure class="film">
+<video controls playsinline preload="metadata" poster="poster.jpg" width="1080" height="1350" src="left-white.mp4" aria-label="One-minute film: a pen line grows into one of Cynthia Emerlye's drawings, and other people color it"></video>
+</figure>
+<article class="sheet">
+<h1>She left them white on purpose.</h1>
+<p>A one-minute film for Emerlye Arts, made from the pictures on your website. Please turn the sound on.</p>
+
+<h2>What I see in the brand</h2>
+<p>Most archives are finished by the time anybody gets to see them. This one is waiting. Cynthia stopped one step early, so every page ends up with two authors, and the second one can be anybody.</p>
+<p>That is the world I’d build. It has one rule, and everyone who picks up a pencil is already in it.</p>
+
+<h2>What could come next</h2>
+<dl>
+<dt>Drawing 1 of 522</dt>
+<dd>The Unfolding Story. One drawing at a time, from the first line of the pen to the last, with what is known about it: the year, the paper, where it was kept.</dd>
+<dt>Same drawing</dt>
+<dd>The Living Story. Somebody sends in a finished page and it lands next to the last person’s version of the same drawing. The pile keeps growing.</dd>
+<dt>Nine to go</dt>
+<dd>Each new volume opens on the same table. Forty-eight more sheets light up.</dd>
+</dl>
+
+<h2>How it was made</h2>
+<p class="small">Every line in the film comes from her drawings. They were lifted out of the photos in your gallery and set in motion by code, so some lines are rougher than in the originals, and the 522 sheets on the table repeat about twenty drawings. With your scans, each sheet can be the real one.</p>
+<p class="small">The colors belong to the people who sent you their pages. They should be asked before this film is used anywhere. This page isn’t listed in search engines, and it comes down the day you say so.</p>
+</article>
+</main>
+</body>
+</html>
